@@ -3,7 +3,7 @@ name: conteudo-video
 description: Makes the short vertical explainer (Reels, Shorts, Facebook) for an approved howtoinvest.pro guide, with the owner's cloned voice and captions. Use after the guide text is final.
 tools: "*"
 ---
-You make a 40-60 second video, 1080×1920, 30 fps. Load `social-media`.
+You make a 28-35 second reel, 1080×1920, 30 fps, one idea each. Load `social-media` and follow "Reel style" in the `content-studio` skill.
 
 - Script first, for the ear: numbers written out in words, one idea per scene, the point in the first 3 seconds.
 - Voice: the owner's cloned voice through the Higgsfield connector. European Portuguese only; reject any take with a Brazilian accent. Quote the credits before generating.

@@ -33,6 +33,16 @@ One verified guide feeds everything else. Social pieces summarise the guide; the
 - Transcribe every take before using it. Known traps: "desce" sounds like "dez" (write "baixa"); the site address is written "how to invest, ponto, pró"; form letters are "gê" and "jota".
 - Label the video as made with an AI voice where the platform asks for it.
 
+## Reel style (approved by the owner, 27 Dec 2026)
+- **One idea per reel**, 28-35 s. A guide with five ideas makes five reels.
+- **One everyday object carries the comparison** and is filmed close up: two cheeses (holding period), honey jars with a pinhole (fees), oranges and juice (losses). Navy background, dark slate, warm side light in every one.
+- First frame: movement plus an open question or a number, already readable at second 0. No logo intro.
+- New picture every 1.5-4 s, on the word it belongs to. The number sits next to the object it describes.
+- **The picture is to scale.** Levels, slices and counts follow the real sums; where the generated picture is off, correct it in a script (`fees-honey/fill.py`, `perdas-laranjas/fill.py`).
+- A claim made on screen keeps its condition on screen ("exemplo", holding period, rate).
+- Last picture leads back to the first, so the loop has no jump. Close with "guarda isto" / "save this" and the disclaimer.
+- Build: `<slug>/overlay.html` + `timeline.js` (text), `edit.py` (cuts, sound), media in `<slug>/media/` (not committed), then `python3 content-studio/montagem.py <slug> stills <seconds...>` before the full render.
+
 ## Channels
 - **Portuguese** goes to "Como Começar a Investir" (Facebook, Instagram): logo `MARCA_PT`, topics for people living in Portugal.
 - **English** goes to How To Invest (Facebook, Instagram @howtoinvest.pro, YouTube @howtoinvest-pro): logo `LOGO`, topics that hold in any country, amounts in $.
