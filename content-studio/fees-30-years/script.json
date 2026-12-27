@@ -1,18 +1,18 @@
 [
  {
-  "voice": "A one and a half percent fee sounds tiny. Over thirty years, it can cost you more than you put in.",
+  "voice": "A one and a half percent fee sounds tiny. In this example, over thirty years, it costs more than the money you put in.",
   "cues": [
    [
     0,
     "A 1.5% fee sounds tiny."
    ],
    [
-    2.95,
-    "Over 30 years,"
+    3.15,
+    "In this example, over 30 years,"
    ],
    [
-    4.1,
-    "it can cost you more than you put in."
+    5.25,
+    "it costs more than the money you put in."
    ]
   ]
  },

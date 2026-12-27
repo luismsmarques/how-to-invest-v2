@@ -1,7 +1,7 @@
 # Captions
 
 ## Instagram and Facebook (carousel)
-A 1.5% fee sounds tiny. In this example, it leaves you with $16,818 less after 30 years.
+A 1.5% fee sounds tiny. On $10,000 invested once and growing 6% a year before fees, it leaves $16,818 less after 30 years than a 0.2% fee.
 
 Swipe to see the sums, why fees compound, and the three costs worth checking before you compare returns.
 
@@ -12,16 +12,16 @@ Educational content, not financial advice. The example is illustrative: real ret
 #investing #personalfinance #investingforbeginners #financialliteracy
 
 ## Reels (video)
-Same money, same growth, almost $17,000 less. The only difference is the fee.
+$10,000 invested once, 30 years, 6% a year before fees. A 1.5% fee leaves almost $17,000 less than a 0.2% fee.
 
 The full guide is at howtoinvest.pro (link in bio).
 
-Educational content, not financial advice.
+Educational content, not financial advice. Illustrative example: real returns go up and down and are never guaranteed.
 
 #investing #investingforbeginners #personalfinance
 
 ## YouTube Shorts
-**Title:** What a 1.5% fee really costs over 30 years
+**Title:** What a 1.5% fee can cost over 30 years (example)
 
 **Description:** Two people invest $10,000 and leave it for 30 years. One pays 0.2% a year in fees, the other 1.5%. Here is the difference, and the three costs to look for.
 Full guide: https://howtoinvest.pro/learn/costs-and-fees-explained/
