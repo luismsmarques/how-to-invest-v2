@@ -90,6 +90,30 @@ class Items {
 	}
 
 	/**
+	 * Stored embeddings of a few items, by id. Ask for small batches: each one
+	 * is tens of KB of JSON.
+	 *
+	 * @param array<int,int> $ids Item ids.
+	 * @return array<int,string> JSON by item id; items without one are absent.
+	 */
+	public static function embeddings( array $ids ): array {
+		global $wpdb;
+		$ids = array_values( array_filter( array_map( 'intval', $ids ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$table = self::table();
+		$marks = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$rows  = (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, embedding FROM `$table` WHERE id IN ( $marks ) AND embedding IS NOT NULL AND embedding <> ''", $ids ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders
+		$out   = array();
+		foreach ( $rows as $row ) {
+			$out[ (int) $row->id ] = (string) $row->embedding;
+		}
+		$wpdb->flush(); // It keeps the last result set, and this one is heavy.
+		return $out;
+	}
+
+	/**
 	 * Store an item's embedding vector (JSON-encoded).
 	 *
 	 * @param int    $id   Item id.
