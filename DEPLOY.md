@@ -163,6 +163,9 @@ error" do bot tem de deixar de acumular.
   em cada deploy** e depende do `composer install` da última linha, que está
   protegida por `timeout 180` e `|| true`: se falhar, o deploy fica verde e o
   **export PDF degrada em silêncio para HTML**. Confirma o PDF depois de um deploy.
+  O servidor **não tem Composer**: o deploy usa o da conta, em
+  `/home/howtoinvest/bin/composer.phar` (instalado a 27 dez 2026 a partir de
+  getcomposer.org). Se esse ficheiro desaparecer, o PDF volta a degradar.
 - Testa sempre em **staging** (`develop`) antes de promover para `main`.
 - **Limpa a cache depois de cada deploy, por esta ordem.** A stack é WP Fastest
   Cache no servidor e Cloudflare à frente:

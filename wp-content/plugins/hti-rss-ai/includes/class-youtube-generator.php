@@ -78,7 +78,7 @@ class YouTube_Generator {
 		);
 		$existing = isset( $data['sources'] ) && is_array( $data['sources'] ) ? $data['sources'] : array();
 		array_unshift( $existing, $video_source );
-		$data['sources'] = $existing;
+		$data['sources'] = Sources::clean( $existing, array( Sources::class, 'resolve' ) );
 
 		$valid = Validator::validate( $data, $lang );
 		if ( is_wp_error( $valid ) ) {
@@ -117,6 +117,7 @@ class YouTube_Generator {
 				array(
 					'post_type'    => Settings::post_type(),
 					'post_status'  => Settings::post_status(),
+					'post_author'  => Settings::post_author(),
 					'post_title'   => sanitize_text_field( (string) $data['headline'] ),
 					'post_name'    => sanitize_title( (string) ( $data['slug'] ?? $data['headline'] ) ),
 					'post_content' => $content,
