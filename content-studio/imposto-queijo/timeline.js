@@ -1,0 +1,11 @@
+// Seconds in the finished video. Narration runs at 1.07x.
+const K=1.07,O=[.15,9.04,16.34,26.5];
+const G=[ // [line, word start in the original take, text], one array per caption
+[[0,0,'Duas'],[0,.3,'pessoas'],[0,.7,'ganharam']],[[0,1.2,'490 €'],[0,2.6,'na'],[0,2.9,'bolsa.']],[[0,3.8,'Uma'],[0,4.0,'paga'],[0,4.5,'137 €']],[[0,5.6,'de'],[0,5.7,'imposto.']],[[0,6.4,'A'],[0,6.7,'outra,'],[0,7.0,'só'],[0,7.5,'96 €.']],[[0,8.6,'Porquê?']],
+[[1,0,'Por'],[1,.1,'causa'],[1,.4,'do'],[1,.6,'tempo.']],[[1,1.4,'Se'],[1,1.6,'vendes'],[1,1.9,'até'],[1,2.1,'2 anos']],[[1,2.8,'depois'],[1,3.1,'de'],[1,3.3,'comprar,']],[[1,4.1,'pagas,'],[1,4.6,'em'],[1,4.8,'regra,'],[1,5.3,'28%']],[[1,6.4,'sobre'],[1,6.8,'o'],[1,6.9,'ganho'],[1,7.2,'todo.']],
+[[2,0,'Mas'],[2,.2,'se'],[2,.4,'esperas'],[2,.7,'mais,']],[[2,1.5,'uma'],[2,1.6,'parte'],[2,2.0,'do'],[2,2.1,'ganho']],[[2,2.5,'fica'],[2,2.8,'de'],[2,2.9,'fora.']],[[2,3.6,'Mais'],[2,4.1,'de'],[2,4.2,'2 anos:'],[2,5.1,'10%']],[[2,6.5,'A partir'],[2,6.7,'dos 5:'],[2,7.8,'20%']],[[2,8.8,'A partir'],[2,9.1,'dos 8:'],[2,10.1,'30%']],
+[[3,0,'Vale'],[3,.28,'para'],[3,.48,'títulos'],[3,.86,'cotados']],[[3,1.44,'e'],[3,1.72,'fundos'],[3,2.1,'abertos.']],[[3,2.6,'E'],[3,3.1,'a'],[3,3.22,'venda'],[3,3.52,'vai'],[3,3.78,'sempre']],[[3,4.22,'ao'],[3,4.38,'IRS.']],[[3,5.45,'Guarda'],[3,5.78,'isto']],[[3,6.06,'para'],[3,6.48,'quando'],[3,6.7,'o fores'],[3,7.02,'entregar.']]];
+const caps=G.map(g=>g.map(([l,s,w])=>[O[l]+s/K,w]));caps.forEach((c,i)=>c.end=Math.min(caps[i+1]?caps[i+1][0][0]:34,c[c.length-1][0]+1.2));
+const T={caps,legal:30.6,
+big:[[0,1.75,112,'Mesmo ganho.<br><span style="color:#FF8A7E">Menos imposto?</span>'],[8.1,9.05,190,'Porquê?'],[13.9,16.3,300,'28%<small>até 2 anos</small>'],[21.0,23.5,220,'<small style="margin:0 0 14px">Mais de 2 anos</small>−10%<small>no ganho que paga imposto</small>'],[23.5,25.7,240,'<small style="margin:0 0 14px">5 anos ou mais</small>−20%<small>no ganho que paga imposto</small>'],[25.7,27.4,270,'<small style="margin:0 0 14px">8 anos ou mais</small>−30%<small>no ganho que paga imposto</small>'],[31.4,34,130,'Guarda para o teu IRS']],
+tags:[[1.9,3.6,130,500,'<i>Ganho</i>490 €'],[2.05,3.6,650,500,'<i>Ganho</i>490 €'],[4.2,9.05,110,500,'<i>Imposto</i>137,20 €','c'],[6.9,9.05,650,500,'<i>Imposto</i>96,04 €']]};
