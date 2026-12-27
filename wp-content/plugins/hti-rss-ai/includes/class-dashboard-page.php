@@ -72,6 +72,8 @@ class Dashboard_Page {
 				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Drafts::PAGE ) ); ?>"><?php echo esc_html__( 'Open Drafts', 'hti-rss-ai' ); ?></a>
 				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Groups_Page::PAGE ) ); ?>"><?php echo esc_html__( 'Open Groups', 'hti-rss-ai' ); ?></a>
 				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::PAGE ) ); ?>"><?php echo esc_html__( 'Manage Feeds', 'hti-rss-ai' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Source_Studio::PAGE ) ); ?>"><?php echo esc_html__( 'Source Studio', 'hti-rss-ai' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Autopilot_Page::PAGE ) ); ?>"><?php echo esc_html__( 'Autopilot', 'hti-rss-ai' ); ?></a>
 				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Settings::MENU_SLUG ) ); ?>"><?php echo esc_html__( 'Settings & cleanup', 'hti-rss-ai' ); ?></a>
 			</p>
 		</div>

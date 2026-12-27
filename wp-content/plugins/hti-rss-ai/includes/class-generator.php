@@ -18,10 +18,11 @@ class Generator {
 	/**
 	 * Generate an article from a group.
 	 *
-	 * @param int $group_id Group id.
+	 * @param int                 $group_id Group id.
+	 * @param array<string,mixed> $brief    Editorial brief (tone, instructions, angle).
 	 * @return int|\WP_Error New post id, or error.
 	 */
-	public static function generate( int $group_id ) {
+	public static function generate( int $group_id, array $brief = array() ) {
 		if ( ! post_type_exists( Settings::post_type() ) ) {
 			return new \WP_Error( 'rssai_no_type', __( 'The configured target post type does not exist — pick one in Settings.', 'hti-rss-ai' ) );
 		}
@@ -42,7 +43,7 @@ class Generator {
 		}
 		$lang = Settings::valid_lang( (string) $group->lang );
 
-		$result = Gemini_Client::generate_grounded( Prompt::system( $lang ), Prompt::user( $group, $items ) );
+		$result = Gemini_Client::generate_grounded( Prompt::system( $lang, $brief ), Prompt::user( $group, $items ) );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -81,11 +82,12 @@ class Generator {
 	 * every other item is written from its headline + summary, grounded with
 	 * web search so real sources are gathered and cited.
 	 *
-	 * @param int    $item_id Item id.
-	 * @param string $type    news|quote|tutorial|summary.
+	 * @param int                 $item_id Item id.
+	 * @param string              $type    news|quote|tutorial|summary.
+	 * @param array<string,mixed> $brief   Editorial brief (tone, instructions, angle).
 	 * @return int|\WP_Error New post id, or error.
 	 */
-	public static function generate_from_item( int $item_id, string $type ) {
+	public static function generate_from_item( int $item_id, string $type, array $brief = array() ) {
 		$type = array_key_exists( $type, Prompt::content_types() ) ? $type : 'news';
 
 		if ( ! post_type_exists( Settings::post_type() ) ) {
@@ -105,12 +107,12 @@ class Generator {
 
 		// A YouTube video is best written from its transcript.
 		if ( ! empty( $item->video_id ) ) {
-			return YouTube_Generator::generate( $item_id, $type );
+			return YouTube_Generator::generate( $item_id, $type, $brief );
 		}
 
 		$lang = Settings::valid_lang( (string) $item->lang );
 
-		$result = Gemini_Client::generate_grounded( Prompt::item_system( $lang, $type ), Prompt::item_user( $item, $type ) );
+		$result = Gemini_Client::generate_grounded( Prompt::item_system( $lang, $type, $brief ), Prompt::item_user( $item, $type ) );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
