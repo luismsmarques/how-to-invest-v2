@@ -19,6 +19,13 @@ foreach ( array( 'rssai_feeds', 'rssai_items', 'rssai_groups' ) as $suffix ) {
 delete_option( 'rssai_settings' );
 delete_option( 'rssai_db_version' );
 delete_option( 'rssai_logs' );
+delete_option( 'rssai_autopilot' );
+delete_option( 'rssai_autopilot_state' );
+delete_option( 'rssai_alert_last' );
+
+foreach ( array( 'rssai_autopilot_cron', 'rssai_autopilot_step' ) as $hook ) {
+	wp_clear_scheduled_hook( $hook );
+}
 
 // Daily generation counters (rssai_gen_YYYYMMDD).
 $like = $wpdb->esc_like( 'rssai_gen_' ) . '%';

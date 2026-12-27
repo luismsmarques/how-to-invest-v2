@@ -3,15 +3,16 @@
 #
 # Kept deliberately simple — cPanel's YAML/task parser is strict and dislikes
 # complex shell. Tasks run from the repository root; sources below are relative.
-# Only our theme + plugins are deployed; WordPress core, wp-config.php and
+# Only our theme + plugins (and our one mu-plugin file) are deployed; WordPress core, wp-config.php and
 # uploads are never touched.
 #
 # DEPLOYPATH is this site's wp-content. For a STAGING environment (develop
 # branch), change this one path to the staging docroot's wp-content.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/howtoinvest/howtoinvest.pro/wp-content
-    - /bin/mkdir -p $DEPLOYPATH/plugins $DEPLOYPATH/themes
+    - export DEPLOYPATH=/home/howtoinvest/public_html/wp-content
+    - /bin/mkdir -p $DEPLOYPATH/plugins $DEPLOYPATH/themes $DEPLOYPATH/mu-plugins
+    - /bin/cp wp-content/mu-plugins/hti-seo-fixes.php $DEPLOYPATH/mu-plugins/
     - /bin/rm -rf $DEPLOYPATH/plugins/hti-engine
     - /bin/cp -R wp-content/plugins/hti-engine $DEPLOYPATH/plugins/
     - /bin/rm -rf $DEPLOYPATH/plugins/hti-rss-ai

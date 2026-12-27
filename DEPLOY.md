@@ -44,7 +44,7 @@ em releases deliberados, não a cada commit.
 ## 3. Definir o destino do deploy (por ambiente)
 
 O destino está **dentro do `.cpanel.yml`**, na linha `export DEPLOYPATH=…`. Por
-omissão (produção) aponta para `/home/howtoinvest/howtoinvest.pro/wp-content`.
+omissão (produção) aponta para `/home/howtoinvest/public_html/wp-content`.
 
 Para um ambiente de **staging** (branch `develop`), edita essa **única linha** na
 `.cpanel.yml` da branch `develop` para o `wp-content` do subdomínio de staging.
@@ -105,7 +105,7 @@ já limita o composer com `timeout` e `--no-interaction`, mas se ficares preso:
 
 ```bash
 cd ~/repositories/how-to-invest-v2 && git fetch origin && git reset --hard origin/main
-WPCONTENT="$HOME/howtoinvest.pro/wp-content"   # ajusta ao teu docroot
+WPCONTENT="$HOME/public_html/wp-content"   # ajusta ao teu docroot
 mkdir -p "$WPCONTENT/plugins" "$WPCONTENT/themes"
 rm -rf "$WPCONTENT/plugins/hti-engine"  && cp -a wp-content/plugins/hti-engine "$WPCONTENT/plugins/"
 rm -rf "$WPCONTENT/themes/howtoinvest"  && cp -a wp-content/themes/howtoinvest "$WPCONTENT/themes/"
@@ -139,7 +139,7 @@ define( 'DISABLE_WP_CRON', true );
 **2. Em cPanel → Cron Jobs**, de 5 em 5 minutos (`*/5 * * * *`):
 
 ```
-cd /home/howtoinvest/howtoinvest.pro && /usr/local/bin/php wp-cron.php >/dev/null 2>&1
+cd /home/howtoinvest/public_html && /usr/local/bin/php wp-cron.php >/dev/null 2>&1
 ```
 
 Passa a haver **um** processo, uma vez, em vez de um por visitante. As tarefas

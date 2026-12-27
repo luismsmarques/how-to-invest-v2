@@ -551,6 +551,12 @@ class Groups_Page {
 				wp_nonce_field( 'rssai_generate_' . (int) $group->id );
 				submit_button( __( 'Generate article', 'hti-rss-ai' ), 'primary', 'submit', false );
 				echo ' <span class="description">' . esc_html__( 'Researches the topic with Gemini and creates a pending news article for review.', 'hti-rss-ai' ) . '</span>';
+				// Optional steering for this one article; closed by default so
+				// the common case stays a single click.
+				echo '<details style="margin-top:10px"><summary>' . esc_html__( 'Tone and instructions (optional)', 'hti-rss-ai' ) . '</summary>';
+				echo '<table class="form-table" role="presentation" style="margin-top:0">';
+				Source_Studio::brief_rows( 'rssai-group-' . (int) $group->id );
+				echo '</table></details>';
 				echo '</form>';
 			}
 		}
@@ -655,7 +661,15 @@ class Groups_Page {
 		$id = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
 		check_admin_referer( 'rssai_generate_' . $id );
 
-		$result = Generator::generate( $id );
+		$brief = Brief::sanitize(
+			array(
+				'tone'         => isset( $_POST['tone'] ) ? sanitize_key( wp_unslash( $_POST['tone'] ) ) : 'neutral',
+				// Cleaned by Brief::sanitize (tags, control characters, length).
+				'instructions' => isset( $_POST['instructions'] ) ? (string) wp_unslash( $_POST['instructions'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			)
+		);
+
+		$result = Generator::generate( $id, $brief );
 		$key    = 'rssai_gen_msg_' . get_current_user_id();
 		if ( is_wp_error( $result ) ) {
 			Logger::log( 'generate-error', sprintf( 'group=%d: %s', $id, $result->get_error_message() ) );

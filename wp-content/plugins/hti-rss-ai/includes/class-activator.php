@@ -69,6 +69,9 @@ class Activator {
 		// plugin that is no longer there.
 		wp_clear_scheduled_hook( GROUP_HOOK );
 		wp_clear_scheduled_hook( FETCH_MORE_HOOK );
+		if ( class_exists( __NAMESPACE__ . '\\Autopilot' ) ) {
+			Autopilot::unschedule();
+		}
 
 		foreach ( array( CRON_HOOK, CLEANUP_HOOK ) as $hook ) {
 			$timestamp = wp_next_scheduled( $hook );

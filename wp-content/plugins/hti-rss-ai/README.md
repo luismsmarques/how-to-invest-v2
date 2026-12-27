@@ -17,6 +17,18 @@ See the full plan: [`docs/RSS_AI_Feed_Plan.md`](../../../docs/RSS_AI_Feed_Plan.m
 - **M5 — review + SEO (done):** news edit-screen meta box (AI provenance + sources + sitelinking suggestions) and meta-description bridge to RankMath/Yoast.
 - **M6 — hardening (done):** capped activity Logger + Logs page; logging across fetch/group/generate; `uninstall.php` (drops tables + options); pure-PHP test suite (extract-json, validator, grouping).
 - **M7 — featured image (done):** on generation, an **AI illustration** about the article topic is set as the post's featured image. "Regenerate AI image" button in a news-editor meta box. Settings: enable toggle + image model.
+- **M10 — autopilot, daily summary, Source Studio, brief (done, v1.14.0):**
+  the newsroom runs on its own and still publishes nothing. `class-autopilot.php`
+  wakes hourly and writes, as **pending drafts**, one daily summary and up to
+  N articles per language (default 2), one job per wake-up; it ships **off**.
+  `class-daily-summary.php` turns the last 24 h of groups into one grounded
+  round-up. `class-source-studio.php` writes an article from a pasted link,
+  YouTube video or text. `class-brief.php` adds a tone, a free-text editor
+  note and the closing section for beginners ("What this means if you are
+  starting out") to every prompt — always below the safety rules.
+  `class-alerts.php` sends Telegram alerts (pipeline stopped, repeated
+  failures, drafts waiting) once a token and chat id are set; until then it
+  is a no-op. Operating notes: `docs/Noticias_Autopilot_Dez2026.md`.
 - **M9 — image brief + model discovery (done, v1.13.0):** the illustration is
   drawn from a small JSON **image brief** rather than straight from the feed
   photo; model names are **discovered from the API** instead of typed from

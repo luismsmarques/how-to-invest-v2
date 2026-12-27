@@ -171,7 +171,7 @@ class Fallback_Card {
 					$col = self::colour( $im, $rgb, 12 + $i * 14 );
 					$rx  = (int) ( $w * ( 1.05 + 0.2 * $i ) );
 					$ry  = (int) ( $h * ( 0.42 + 0.13 * $i ) );
-					$cy  = (int) ( $h * 0.98 ) + ( $plan['offset'] / 3 ) - $i * (int) ( $h * 0.085 );
+					$cy  = (int) ( $h * 0.98 ) + (int) ( $plan['offset'] / 3 ) - $i * (int) ( $h * 0.085 );
 					imagefilledellipse( $im, (int) ( $w / 2 ), $cy + $ry, $rx, $ry * 2, $col );
 				}
 				break;
