@@ -1,30 +1,164 @@
 [
  {
   "caption": "Vendeste ações ou ETF em 2026? Tens de os declarar no IRS. Mesmo que tenhas perdido dinheiro.",
-  "voice": "Vendeste ações ou ETF em dois mil e vinte e seis? Tens de os declarar no IRS. Mesmo que tenhas perdido dinheiro."
+  "voice": "Vendeste ações ou ETF em dois mil e vinte e seis? Tens de os declarar no IRS. Mesmo que tenhas perdido dinheiro.",
+  "cues": [
+   [
+    0,
+    "Vendeste ações ou ETF em 2026?"
+   ],
+   [
+    3.45,
+    "Tens de os declarar no IRS."
+   ],
+   [
+    5.45,
+    "Mesmo que tenhas perdido dinheiro."
+   ]
+  ]
  },
  {
   "caption": "Primeiro, junta os dados de cada venda. Quando compraste e por quanto. Quando vendeste e por quanto. E as comissões.",
-  "voice": "Primeiro, junta os dados de cada venda. Quando compraste e por quanto. Quando vendeste e por quanto. E as comissões."
+  "voice": "Primeiro, junta os dados de cada venda. Quando compraste e por quanto. Quando vendeste e por quanto. E as comissões.",
+  "cues": [
+   [
+    0,
+    "Primeiro, junta os dados de cada venda."
+   ],
+   [
+    2.8,
+    "Quando compraste e por quanto."
+   ],
+   [
+    4.85,
+    "Quando vendeste e por quanto."
+   ],
+   [
+    7.0,
+    "E as comissões."
+   ]
+  ]
  },
  {
   "caption": "Depois, escolhe o anexo. Título português, ou vendido através de uma sucursal portuguesa: em regra, é o anexo G. Título estrangeiro, sem passar por uma sucursal cá: anexo J.",
-  "voice": "Depois, escolhe o anexo. Título português, ou vendido através de uma sucursal portuguesa: em regra, é o anexo gê. Título estrangeiro, sem passar por uma sucursal cá: anexo jota."
+  "voice": "Depois, escolhe o anexo. Título português, ou vendido através de uma sucursal portuguesa: em regra, é o anexo gê. Título estrangeiro, sem passar por uma sucursal cá: anexo jota.",
+  "cues": [
+   [
+    0,
+    "Depois, escolhe o anexo."
+   ],
+   [
+    2.0,
+    "Título português, ou vendido através de uma sucursal portuguesa:"
+   ],
+   [
+    6.4,
+    "em regra, é o anexo G."
+   ],
+   [
+    8.6,
+    "Título estrangeiro, sem passar por uma sucursal cá:"
+   ],
+   [
+    11.8,
+    "anexo J."
+   ]
+  ]
  },
  {
   "caption": "Um exemplo. Compraste por 1000 euros, vendeste por 1500 e pagaste 10 de comissões. O teu ganho são 490 euros.",
-  "voice": "Um exemplo. Compraste por mil euros, vendeste por mil e quinhentos e pagaste dez de comissões. O teu ganho são quatrocentos e noventa euros."
+  "voice": "Um exemplo. Compraste por mil euros, vendeste por mil e quinhentos e pagaste dez de comissões. O teu ganho são quatrocentos e noventa euros.",
+  "cues": [
+   [
+    0,
+    "Um exemplo."
+   ],
+   [
+    1.1,
+    "Compraste por 1000 euros,"
+   ],
+   [
+    2.7,
+    "vendeste por 1500"
+   ],
+   [
+    4.4,
+    "e pagaste 10 de comissões."
+   ],
+   [
+    6.65,
+    "O teu ganho são 490 euros."
+   ]
+  ]
  },
  {
-  "caption": "Em regra, pagas 28%: 137 euros. Mas nos títulos cotados e fundos abertos, o tempo conta. Com mais de 2 anos, desce para 123. A partir dos 8, para 96.",
-  "voice": "Em regra, pagas vinte e oito por cento: cento e trinta e sete euros. Mas nos títulos cotados e fundos abertos, o tempo conta. Com mais de dois anos, desce para cento e vinte e três. A partir dos oito, para noventa e seis."
+  "caption": "Em regra, pagas 28%: 137 euros. Mas nos títulos cotados e fundos abertos, o tempo conta. Com mais de 2 anos, o imposto baixa para 123 euros. A partir dos 8 anos, para 96.",
+  "voice": "Em regra, pagas vinte e oito por cento: cento e trinta e sete euros. Mas nos títulos cotados e fundos abertos, o tempo conta. Com mais de dois anos, o imposto baixa para cento e vinte e três euros. A partir dos oito anos, para noventa e seis.",
+  "cues": [
+   [
+    0,
+    "Em regra, pagas 28%:"
+   ],
+   [
+    2.55,
+    "137 euros."
+   ],
+   [
+    4.45,
+    "Mas nos títulos cotados e fundos abertos,"
+   ],
+   [
+    7.25,
+    "o tempo conta."
+   ],
+   [
+    8.6,
+    "Com mais de 2 anos,"
+   ],
+   [
+    10.05,
+    "o imposto baixa para 123 euros."
+   ],
+   [
+    12.75,
+    "A partir dos 8 anos, para 96."
+   ]
+  ]
  },
  {
   "caption": "E se tens conta numa corretora no estrangeiro, indica-a no quadro 11 do anexo J. Mesmo que não tenhas vendido nada.",
-  "voice": "E se tens conta numa corretora no estrangeiro, indica-a no quadro onze do anexo jota. Mesmo que não tenhas vendido nada."
+  "voice": "E se tens conta numa corretora no estrangeiro, indica-a no quadro onze do anexo jota. Mesmo que não tenhas vendido nada.",
+  "cues": [
+   [
+    0,
+    "E se tens conta numa corretora no estrangeiro,"
+   ],
+   [
+    2.4,
+    "indica-a no quadro 11 do anexo J."
+   ],
+   [
+    5.35,
+    "Mesmo que não tenhas vendido nada."
+   ]
+  ]
  },
  {
   "caption": "O guia completo está em howtoinvest.pro. Isto é informação educativa, não é aconselhamento fiscal.",
-  "voice": "O guia completo está em how to invest ponto pro. Isto é informação educativa, não é aconselhamento fiscal."
+  "voice": "O guia completo está em how to invest, ponto, pró. Isto é informação educativa, não é aconselhamento fiscal.",
+  "cues": [
+   [
+    0,
+    "O guia completo está em howtoinvest.pro."
+   ],
+   [
+    3.65,
+    "Isto é informação educativa,"
+   ],
+   [
+    5.4,
+    "não é aconselhamento fiscal."
+   ]
+  ]
  }
 ]

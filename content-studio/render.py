@@ -2,7 +2,8 @@
 """Render a content-studio package: python3 render.py <slug> slides|video|all
 
 Scene length comes from <slug>/audio/1.wav, 2.wav...; without audio the video is
-silent and paced at normal speaking speed. Output goes to <slug>/out (not committed).
+silent and paced at normal speaking speed. "cues" in script.json are the caption
+start times in seconds within each scene; data-in / data-at in video.html work the same way. Output goes to <slug>/out (not committed).
 """
 import json, pathlib, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -32,7 +33,7 @@ with sync_playwright() as p:
         durs = [round((seconds(a) + .45 if voiced else len(s["voice"].split()) / 2.6 + .8) * FPS) / FPS for a, s in zip(audio, script)]
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.goto((src / "video.html").as_uri()); pg.evaluate("document.fonts.ready")
-        pg.evaluate("([d,c])=>setup(d,c)", [durs, [s["caption"] for s in script]])
+        pg.evaluate("([d,c])=>setup(d,c)", [durs, [s["cues"] for s in script]])
         n = round(sum(durs) * FPS)
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-"]
         if voiced:
