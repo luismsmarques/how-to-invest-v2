@@ -41,8 +41,8 @@ O piloto depende só da primeira linha.
 
 ## Deploy — atenção
 
-- O `.cpanel.yml` **do repositório** tem `DEPLOYPATH` a apontar para `/home/howtoinvest/howtoinvest.pro/wp-content`, que já não é a pasta do site. O checkout no servidor usa um `.cpanel.yml` próprio (com `$WPCONTENT` e rsync). Convém alinhar os dois antes do próximo release; não foi alterado neste PR.
-- `wp-content/mu-plugins/hti-seo-fixes.php` já está em produção (colocado à mão a 26 dez) e entra aqui para ficar versionado. O `.cpanel.yml` não copia `mu-plugins/`.
+- O `.cpanel.yml` apontava para `/home/howtoinvest/howtoinvest.pro/wp-content`, uma pasta que já não é a do site: um deploy ficava verde e não mudava nada. Corrigido a 27 dez para `/home/howtoinvest/public_html/wp-content`, e passa a copiar também `mu-plugins/hti-seo-fixes.php`.
+- Em produção não existe `hti-engine/vendor` (Dompdf), por isso o PDF cai no HTML imprimível.
 
 ## Testes
 

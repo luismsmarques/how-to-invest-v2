@@ -12,7 +12,7 @@ A secção **`/games/`** (plugin `hti-games`) está construída e testada mas **
 não está em produção**: falta o deploy, o conteúdo dos dois jogos e a verificação
 editorial dos casos de The Reveal.
 
-WordPress 7.0 instalado em `/home/howtoinvest/howtoinvest.pro/`. Tema **HowToInvest**
+WordPress 7.0 instalado em `/home/howtoinvest/public_html/`. Tema **HowToInvest**
 e plugin **HTI Engine** ativos. Conteúdo criado pelo seeder (glossário + 7 páginas + 8 artigos).
 
 **Design:** redesign **coral/cream** aplicado em todo o lado (tema + app do plugin):
@@ -167,7 +167,7 @@ define( 'HTI_GOOGLE_CLIENT_SECRET', '...' );
 
 ## Deploy
 - Branches: **`main`** = produção · **`develop`** = staging/integração · feature → PR para `develop` → release `develop → main`. Ver `CONTRIBUTING.md`.
-- cPanel Git: `Manage → Pull or Deploy → Update from Remote → Deploy HEAD Commit`. O `.cpanel.yml` (simples; destino fixo `howtoinvest.pro/wp-content`) copia **tema + hti-engine + hti-rss-ai + hti-social + hti-forex + hti-games** (cinco plugins).
+- cPanel Git: `Manage → Pull or Deploy → Update from Remote → Deploy HEAD Commit`. O `.cpanel.yml` (simples; destino fixo `public_html/wp-content`) copia **tema + hti-engine + hti-rss-ai + hti-social + hti-forex + hti-games** (cinco plugins).
   ⚠️ O deploy faz `rm -rf` + `cp -R`, portanto **destrói o `vendor/`** e depende do `composer install` protegido
   por `|| true`: se falhar, o deploy fica verde e o **export PDF degrada silenciosamente para HTML**. O
   `DEPLOY.md §` que fala de rsync com `--exclude vendor/` está errado.
