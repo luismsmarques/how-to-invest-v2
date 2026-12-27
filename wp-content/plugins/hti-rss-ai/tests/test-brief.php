@@ -42,7 +42,8 @@ rssai_ok( Brief::MAX_INSTRUCTIONS === strlen( $clean['instructions'] ), 'instruc
 
 /* ------------------------------------------------------------------ lines() */
 
-rssai_ok( array() === Brief::lines( 'en', array(), false ), 'no angle, no tone, no note: nothing is added' );
+$base = Brief::lines( 'en', array(), false );
+rssai_ok( 2 === count( $base ) && false !== strpos( $base[0], 'ACCURACY' ) && false !== strpos( $base[1], 'SOURCES' ), 'accuracy and source rules are always there, and nothing else' );
 
 $lines = Brief::lines( 'en', array(), true );
 $text  = implode( "\n", $lines );
@@ -55,7 +56,7 @@ $text  = implode( "\n", $lines );
 rssai_ok( false !== strpos( $text, 'O que isto significa para quem está a começar' ), 'the angle names its Portuguese heading' );
 rssai_ok( false !== strpos( $text, 'Never invent one' ), 'the Portuguese angle may not invent a local side' );
 
-rssai_ok( array() === Brief::lines( 'en', array( 'angle' => false ), true ), 'an explicit "no angle" beats the site default' );
+rssai_ok( $base === Brief::lines( 'en', array( 'angle' => false ), true ), 'an explicit "no angle" beats the site default' );
 rssai_ok( count( Brief::lines( 'en', array( 'angle' => true ), false ) ) >= 2, 'an explicit angle beats the site default' );
 
 foreach ( array( 'explainer' => 'TONE', 'analysis' => 'No predictions', 'qa' => 'STRUCTURE' ) as $tone => $needle ) {

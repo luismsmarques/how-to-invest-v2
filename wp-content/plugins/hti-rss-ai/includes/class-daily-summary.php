@@ -94,7 +94,7 @@ class Daily_Summary {
 			$data['sources'] = $result['sources'];
 		}
 		// Guarantee attribution of what the summary was built from.
-		$data['sources'] = self::merge_sources( (array) ( $data['sources'] ?? array() ), $topics );
+		$data['sources'] = Sources::clean( self::merge_sources( (array) ( $data['sources'] ?? array() ), $topics ), array( Sources::class, 'resolve' ) );
 
 		$valid = Validator::validate( $data, $lang );
 		if ( is_wp_error( $valid ) ) {
@@ -244,6 +244,7 @@ class Daily_Summary {
 				array(
 					'post_type'    => Settings::post_type(),
 					'post_status'  => Settings::post_status(),
+					'post_author'  => Settings::post_author(),
 					'post_title'   => sanitize_text_field( (string) $data['headline'] ),
 					'post_name'    => sanitize_title( (string) ( $data['slug'] ?? $data['headline'] ) ),
 					'post_content' => $content,

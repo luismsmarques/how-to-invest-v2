@@ -55,6 +55,8 @@ class Generator {
 		if ( empty( $data['sources'] ) && ! empty( $result['sources'] ) ) {
 			$data['sources'] = $result['sources'];
 		}
+		// Real pages only, and always the stories this was written from.
+		$data['sources'] = Sources::clean( array_merge( (array) ( $data['sources'] ?? array() ), Sources::from_items( $items ) ), array( Sources::class, 'resolve' ) );
 
 		$valid = Validator::validate( $data, $lang );
 		if ( is_wp_error( $valid ) ) {
@@ -136,7 +138,7 @@ class Generator {
 				)
 			);
 		}
-		$data['sources'] = $existing;
+		$data['sources'] = Sources::clean( $existing, array( Sources::class, 'resolve' ) );
 
 		$valid = Validator::validate( $data, $lang, (string) $item->description );
 		if ( is_wp_error( $valid ) ) {
@@ -178,6 +180,7 @@ class Generator {
 				array(
 					'post_type'    => Settings::post_type(),
 					'post_status'  => Settings::post_status(),
+					'post_author'  => Settings::post_author(),
 					'post_title'   => sanitize_text_field( (string) $data['headline'] ),
 					'post_name'    => sanitize_title( (string) ( $data['slug'] ?? $data['headline'] ) ),
 					'post_content' => $content,
@@ -235,6 +238,7 @@ class Generator {
 				array(
 					'post_type'    => Settings::post_type(),
 					'post_status'  => Settings::post_status(),
+					'post_author'  => Settings::post_author(),
 					'post_title'   => sanitize_text_field( (string) $data['headline'] ),
 					'post_name'    => sanitize_title( (string) ( $data['slug'] ?? $data['headline'] ) ),
 					'post_content' => $content,

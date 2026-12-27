@@ -42,7 +42,7 @@ O piloto depende só da primeira linha.
 ## Deploy — atenção
 
 - O `.cpanel.yml` apontava para `/home/howtoinvest/howtoinvest.pro/wp-content`, uma pasta que já não é a do site: um deploy ficava verde e não mudava nada. Corrigido a 27 dez para `/home/howtoinvest/public_html/wp-content`, e passa a copiar também `mu-plugins/hti-seo-fixes.php`.
-- Em produção não existe `hti-engine/vendor` (Dompdf), por isso o PDF cai no HTML imprimível.
+- O servidor não tinha Composer, por isso `hti-engine/vendor` (Dompdf) nunca era criado e o PDF caía no HTML imprimível. O deploy passa a usar `/home/howtoinvest/bin/composer.phar`.
 
 ## Testes
 

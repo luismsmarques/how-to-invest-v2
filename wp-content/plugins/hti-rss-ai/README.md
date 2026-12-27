@@ -33,6 +33,10 @@ See the full plan: [`docs/RSS_AI_Feed_Plan.md`](../../../docs/RSS_AI_Feed_Plan.m
   noise (fund commentary, livestreams, automatic futures lines, football clubs)
   and put what touches a beginner's money first. Hand-made articles are not
   filtered.
+  **v1.14.2** adds `class-sources.php` (real article pages only: no home pages,
+  images or expired grounding links; the feed items are always listed), gives
+  autopilot drafts an author, and tells the model to state intentions and
+  figures only when a listed source carries them.
 - **M9 — image brief + model discovery (done, v1.13.0):** the illustration is
   drawn from a small JSON **image brief** rather than straight from the feed
   photo; model names are **discovered from the API** instead of typed from

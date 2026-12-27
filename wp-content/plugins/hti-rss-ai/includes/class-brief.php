@@ -109,7 +109,10 @@ class Brief {
 	public static function lines( string $lang, array $brief, bool $angle_default = true ): array {
 		$brief = self::sanitize( $brief );
 		$angle = null === $brief['angle'] ? $angle_default : $brief['angle'];
-		$out   = array();
+		$out   = array(
+			'- ACCURACY: state a person\'s intention, a pending decision or a forecast ONLY if a source says exactly that, and attribute it; if sources disagree or it is still undecided, say so. Give a figure only if a source you list carries it. Leave out what you cannot support.',
+			'- SOURCES: list the exact article URLs, never a publisher\'s home page or an image.',
+		);
 
 		if ( $angle ) {
 			$heading = self::angle_heading( $lang );
