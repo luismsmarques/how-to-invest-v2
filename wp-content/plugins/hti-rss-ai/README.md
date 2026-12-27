@@ -29,6 +29,10 @@ See the full plan: [`docs/RSS_AI_Feed_Plan.md`](../../../docs/RSS_AI_Feed_Plan.m
   `class-alerts.php` sends Telegram alerts (pipeline stopped, repeated
   failures, drafts waiting) once a token and chat id are set; until then it
   is a no-op. Operating notes: `docs/Noticias_Autopilot_Dez2026.md`.
+  **v1.14.1** adds `class-newsworthy.php`: the autopilot and the summary skip
+  noise (fund commentary, livestreams, automatic futures lines, football clubs)
+  and put what touches a beginner's money first. Hand-made articles are not
+  filtered.
 - **M9 — image brief + model discovery (done, v1.13.0):** the illustration is
   drawn from a small JSON **image brief** rather than straight from the feed
   photo; model names are **discovered from the API** instead of typed from

@@ -298,7 +298,13 @@ class Autopilot {
 				continue;
 			}
 
-			$score = (float) min( $size, 8 );
+			// Noise groups well — it repeats — so size alone would pick it.
+			$interest = Newsworthy::interest( (string) ( $group->label ?? '' ) );
+			if ( 0 === $interest ) {
+				continue;
+			}
+
+			$score = (float) min( $size, 8 ) + 1.5 * $interest;
 			if ( $age <= 86400 ) {
 				$score += 3.0;
 			} elseif ( $age <= 2 * 86400 ) {

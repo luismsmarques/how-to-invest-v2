@@ -9,6 +9,8 @@
 
 require __DIR__ . '/bootstrap.php';
 
+require dirname( __DIR__ ) . '/includes/class-newsworthy.php';
+
 if ( ! defined( 'DAY_IN_SECONDS' ) ) {
 	define( 'DAY_IN_SECONDS', 86400 );
 }

@@ -8,6 +8,8 @@
 
 require __DIR__ . '/bootstrap.php';
 
+require dirname( __DIR__ ) . '/includes/class-newsworthy.php';
+
 require dirname( __DIR__ ) . '/includes/class-daily-summary.php';
 
 use HTI\RssAI\Daily_Summary;
@@ -52,7 +54,7 @@ $items = array(
 );
 $topic = Daily_Summary::topic( $g( 9, 'pt', 'open', 5, '2026-12-27 06:00:00', 'Juros do BCE' ), $items );
 rssai_ok( 'Juros do BCE' === $topic['label'] && 5 === $topic['size'], 'a topic carries the group label and size' );
-rssai_ok( 2 === count( $topic['items'] ), 'only the first few items are listed, and an untitled one is dropped' );
+rssai_ok( array( 'ECB keeps rates', 'Euribor falls', 'Third' ) === array_column( $topic['items'], 'title' ), 'at most three items are listed, and an untitled one does not use up a place' );
 rssai_ok( 'ECB keeps rates' === $topic['items'][0]['title'], 'titles are trimmed' );
 
 $unlabelled = Daily_Summary::topic( $g( 9, 'pt', 'open', 1, '2026-12-27 06:00:00', '' ), array( $items[0] ) );
@@ -70,10 +72,10 @@ $merged = Daily_Summary::merge_sources(
 	array( $topic )
 );
 $urls = array_map( static fn( $source ) => $source['url'], $merged );
-rssai_ok( array( 'https://example.org/1/' ) === $urls, 'the model\'s source is kept; the same page from the feed is not repeated; entries without a URL are dropped' );
+rssai_ok( array( 'https://example.org/1/', 'https://example.org/3' ) === $urls, 'the model\'s source is kept; the same page from the feed is not repeated; entries without a URL are dropped' );
 
 $merged = Daily_Summary::merge_sources( array(), array( $topic ) );
-rssai_ok( 1 === count( $merged ) && 'ECO — ECB keeps rates' === $merged[0]['title'], 'with no model sources the feed items still attribute the summary' );
+rssai_ok( 2 === count( $merged ) && 'ECO — ECB keeps rates' === $merged[0]['title'], 'with no model sources the feed items still attribute the summary' );
 
 $only_title = Daily_Summary::merge_sources( array(), array( array( 'items' => array( array( 'title' => 'T', 'source' => '', 'link' => 'https://example.org/t' ) ) ) ) );
 rssai_ok( 'T' === $only_title[0]['title'], 'an item with no publisher is titled by its headline alone' );
