@@ -17,9 +17,10 @@ class Prompt {
 	/**
 	 * System instruction (rules + output schema).
 	 *
-	 * @param string $lang 'en' or 'pt'.
+	 * @param string              $lang  'en' or 'pt'.
+	 * @param array<string,mixed> $brief Editorial brief (tone, instructions, angle).
 	 */
-	public static function system( string $lang ): string {
+	public static function system( string $lang, array $brief = array() ): string {
 		$language = self::language_name( $lang );
 		$today    = self::today();
 		$year     = (int) substr( $today, 0, 4 );
@@ -45,6 +46,9 @@ class Prompt {
 		);
 		foreach ( self::guard_lines() as $g ) {
 			$lines[] = $g;
+		}
+		foreach ( Brief::lines( $lang, $brief, self::angle_default() ) as $b ) {
+			$lines[] = $b;
 		}
 		$lines = array_merge(
 			$lines,
@@ -192,10 +196,11 @@ class Prompt {
 	/**
 	 * System prompt for generating an article from a YouTube transcript.
 	 *
-	 * @param string $lang Language slug.
-	 * @param string $type news|quote|tutorial|summary.
+	 * @param string              $lang  Language slug.
+	 * @param string              $type  news|quote|tutorial|summary.
+	 * @param array<string,mixed> $brief Editorial brief (tone, instructions, angle).
 	 */
-	public static function youtube_system( string $lang, string $type ): string {
+	public static function youtube_system( string $lang, string $type, array $brief = array() ): string {
 		$language = self::language_name( $lang );
 		$today    = self::today();
 		$cats     = self::category_rule( $lang );
@@ -223,6 +228,9 @@ class Prompt {
 		);
 		foreach ( self::guard_lines() as $g ) {
 			$lines[] = $g;
+		}
+		foreach ( Brief::lines( $lang, $brief, self::angle_default() ) as $b ) {
+			$lines[] = $b;
 		}
 		$lines = array_merge(
 			$lines,
@@ -278,10 +286,11 @@ class Prompt {
 	 * System prompt for generating an article from a SINGLE news item (any
 	 * draft), grounded with web search. Transcript-agnostic.
 	 *
-	 * @param string $lang Language slug.
-	 * @param string $type news|quote|tutorial|summary.
+	 * @param string              $lang  Language slug.
+	 * @param string              $type  news|quote|tutorial|summary.
+	 * @param array<string,mixed> $brief Editorial brief (tone, instructions, angle).
 	 */
-	public static function item_system( string $lang, string $type ): string {
+	public static function item_system( string $lang, string $type, array $brief = array() ): string {
 		$language = self::language_name( $lang );
 		$today    = self::today();
 		$cats     = self::category_rule( $lang );
@@ -301,6 +310,9 @@ class Prompt {
 		);
 		foreach ( self::guard_lines() as $g ) {
 			$lines[] = $g;
+		}
+		foreach ( Brief::lines( $lang, $brief, self::angle_default() ) as $b ) {
+			$lines[] = $b;
 		}
 		$lines = array_merge(
 			$lines,
@@ -348,6 +360,111 @@ class Prompt {
 			. "Source URL: {$link}\n\n"
 			. "Source summary:\n\"\"\"\n{$summary}\n\"\"\"\n\n"
 			. 'Research this topic with web search and write the article exactly as specified in the system instruction. Include the source URL in "sources".';
+	}
+
+	/**
+	 * Whether the beginner angle applies when a brief does not say.
+	 *
+	 * The switch lives with the autopilot settings because it is one editorial
+	 * decision for the whole site, not a per-model knob.
+	 */
+	private static function angle_default(): bool {
+		return class_exists( __NAMESPACE__ . '\\Autopilot' ) ? Autopilot::angle_default() : true;
+	}
+
+	/**
+	 * The JSON shape every generator asks for.
+	 *
+	 * @param string $lang Language slug.
+	 * @return array<int,string>
+	 */
+	private static function output_shape( string $lang ): array {
+		return array(
+			'OUTPUT: respond with ONLY a JSON object (no markdown, no commentary) of this exact shape:',
+			'{',
+			'  "headline": string,',
+			'  "slug": string (kebab-case, no accents),',
+			'  "meta_description": string (<=155 chars),',
+			'  "dek": string (1-2 sentence lead),',
+			'  "body_blocks": [ { "type": "paragraph" | "heading", "text": string } ],',
+			'  "suggested_category": string,',
+			'  "tags": [string],',
+			'  "sources": [ { "title": string, "url": string } ],',
+			'  "lang": "' . $lang . '"',
+			'}',
+		);
+	}
+
+	/**
+	 * System prompt for the daily summary: one article that walks a beginner
+	 * through the day's main stories.
+	 *
+	 * It is deliberately not a list of headlines. A list is what every feed
+	 * reader already shows; the reason for the page to exist is that each
+	 * theme is explained, in a few sentences, to someone who would not have
+	 * understood the headline.
+	 *
+	 * @param string              $lang  Language slug.
+	 * @param array<string,mixed> $brief Editorial brief.
+	 */
+	public static function summary_system( string $lang, array $brief = array() ): string {
+		$language = self::language_name( $lang );
+		$today    = self::today();
+
+		$lines = array(
+			self::identity_line() . ' You are given the main stories of the last 24 hours, each as a topic with a few source headlines, and can use web search to check the facts.',
+			'Your job: write ONE original daily summary that explains what happened in the markets and the economy today to someone who is starting to learn about investing.',
+			'',
+			"TODAY'S DATE IS {$today}. The summary is published today.",
+			'',
+			'STRICT RULES:',
+			"- Write in {$language}.",
+			'- Cover the three to five most important topics provided, not all of them. One "heading" block per topic, followed by one or two short "paragraph" blocks: what happened, then why it matters in general terms.',
+			'- Use ONLY facts you can support from the provided items and your web research. If a detail is uncertain, omit it. Never invent numbers, quotes, dates or names.',
+			'- Original wording. NEVER copy the source text verbatim.',
+			'- Neutral and impartial. No predictions of your own.',
+			'- The headline names the two or three main themes of the day; it is not a generic "daily summary" title.',
+		);
+		foreach ( self::guard_lines() as $g ) {
+			$lines[] = $g;
+		}
+		foreach ( Brief::lines( $lang, $brief, self::angle_default() ) as $b ) {
+			$lines[] = $b;
+		}
+		$lines[] = '- SEO friendly: a concise meta description (max 155 characters) and a short lead (dek).';
+		$lines[] = '- Include the sources you actually used.';
+		$lines[] = self::category_rule( $lang );
+		$lines[] = '';
+
+		return implode( "\n", array_merge( $lines, self::output_shape( $lang ) ) );
+	}
+
+	/**
+	 * User prompt for the daily summary.
+	 *
+	 * @param array<int,array{label:string,size:int,items:array<int,array{title:string,source:string,link:string}>}> $topics Topics, most covered first.
+	 */
+	public static function summary_user( array $topics ): string {
+		$lines = array();
+		$n     = 0;
+		foreach ( $topics as $topic ) {
+			++$n;
+			$lines[] = $n . '. ' . $topic['label'] . ' (' . (int) $topic['size'] . ' source items)';
+			foreach ( $topic['items'] as $item ) {
+				$line = '   - ' . $item['title'];
+				if ( '' !== $item['source'] ) {
+					$line .= ' — ' . $item['source'];
+				}
+				if ( '' !== $item['link'] ) {
+					$line .= ' (' . $item['link'] . ')';
+				}
+				$lines[] = $line;
+			}
+		}
+		$today = self::today();
+
+		return "Main topics of the last 24 hours, most covered first:\n" . implode( "\n", $lines )
+			. "\n\nCheck the latest facts on the web as of {$today} and write the daily summary exactly as specified in the system instruction.";
 	}
 
 	/**

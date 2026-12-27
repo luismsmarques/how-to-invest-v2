@@ -20,11 +20,12 @@ class YouTube_Generator {
 	/**
 	 * Generate an article of a given type from a video item.
 	 *
-	 * @param int    $item_id Item id (a YouTube video).
-	 * @param string $type    news|quote|tutorial|summary.
+	 * @param int                 $item_id Item id (a YouTube video).
+	 * @param string              $type    news|quote|tutorial|summary.
+	 * @param array<string,mixed> $brief   Editorial brief (tone, instructions, angle).
 	 * @return int|\WP_Error New post id, or error.
 	 */
-	public static function generate( int $item_id, string $type ) {
+	public static function generate( int $item_id, string $type, array $brief = array() ) {
 		$type = array_key_exists( $type, Prompt::youtube_types() ) ? $type : 'news';
 
 		if ( ! post_type_exists( Settings::post_type() ) ) {
@@ -58,7 +59,7 @@ class YouTube_Generator {
 		$lang = Settings::valid_lang( (string) $item->lang );
 
 		$result = Gemini_Client::generate(
-			Prompt::youtube_system( $lang, $type ),
+			Prompt::youtube_system( $lang, $type, $brief ),
 			Prompt::youtube_user( $item, $transcript, $type )
 		);
 		if ( is_wp_error( $result ) ) {
