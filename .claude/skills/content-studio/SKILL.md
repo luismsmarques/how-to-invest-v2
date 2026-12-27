@@ -28,10 +28,15 @@ One verified guide feeds everything else. Social pieces summarise the guide; the
 ## Rules for social
 - No broker, company, ticker or affiliate link in any social piece. The only call to action is the guide on howtoinvest.pro.
 - Every carousel and video ends with the disclaimer: educational content, not tax or financial advice.
-- European Portuguese, "tu", said the way a friend would say it. English version of the guide always; English social only when asked.
+- European Portuguese, "tu", said the way a friend would say it. English version of the guide always.
 - Voice: the owner's own cloned voice, for this project only. Never clone anyone else. He chose "My-Voice" (`8907ef18-24a5-43bd-810a-755b174c5f5f`, type `element`) with model `elevenlabs_v4` on Higgsfield, one job per scene.
 - Transcribe every take before using it. Known traps: "desce" sounds like "dez" (write "baixa"); the site address is written "how to invest, ponto, pró"; form letters are "gê" and "jota".
 - Label the video as made with an AI voice where the platform asks for it.
+
+## Channels
+- **Portuguese** goes to "Como Começar a Investir" (Facebook, Instagram): logo `MARCA_PT`, topics for people living in Portugal.
+- **English** goes to How To Invest (Facebook, Instagram @howtoinvest.pro, YouTube @howtoinvest-pro): logo `LOGO`, topics that hold in any country, amounts in $.
+- Never cross-post between the two languages.
 
 ## Files
 - Guide: `wp-content/plugins/hti-engine/content/learn/<slug>.md` + row in `learn-plan.csv`.
