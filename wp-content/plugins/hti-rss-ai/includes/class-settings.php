@@ -97,7 +97,30 @@ class Settings {
 	}
 
 	/**
-	 * The status new articles are created with.
+	 * Who a generated article belongs to: whoever asked for it, or the site's
+	 * first administrator when the autopilot wrote it.
+	 */
+	public static function post_author(): int {
+		$user = get_current_user_id();
+		if ( $user > 0 ) {
+			return $user;
+		}
+		// From cron there is nobody logged in, and WordPress would save the
+		// article with no author at all: use the site's first administrator.
+		$admins = get_users(
+			array(
+				'role'    => 'administrator',
+				'orderby' => 'ID',
+				'order'   => 'ASC',
+				'number'  => 1,
+				'fields'  => 'ID',
+			)
+		);
+		return (int) ( $admins[0] ?? 0 );
+	}
+
+	/**
+	 * Post status for generated articles — never 'publish'.
 	 */
 	public static function post_status(): string {
 		$status = (string) self::get( 'post_status', 'pending' );
