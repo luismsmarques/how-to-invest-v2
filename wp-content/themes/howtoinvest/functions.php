@@ -426,7 +426,7 @@ function strings(): array {
 		'news_empty'       => array( 'en' => 'No news in this category yet.', 'pt' => 'Ainda não há notícias nesta categoria.' ),
 		// Single news article.
 		'art_byline'       => array( 'en' => 'Luís Marques', 'pt' => 'Luís Marques' ),
-		'art_author_role'  => array( 'en' => 'Private investor since 2012 · Creator of HowToInvest', 'pt' => 'Investidor particular desde 2012 · Criador do HowToInvest' ),
+		'art_author_role'  => array( 'en' => 'Private investor for 10+ years · Creator of HowToInvest', 'pt' => 'Investidor particular há mais de 10 anos · Criador do HowToInvest' ),
 		'art_author_link'  => array( 'en' => 'Connect on LinkedIn', 'pt' => 'Ligar no LinkedIn' ),
 		'art_min_read'     => array( 'en' => 'min read', 'pt' => 'min de leitura' ),
 		'art_illustration' => array( 'en' => 'Editorial illustration', 'pt' => 'Ilustração editorial' ),
@@ -437,7 +437,7 @@ function strings(): array {
 		'art_share'        => array( 'en' => 'Share', 'pt' => 'Partilhar' ),
 		'art_copy'         => array( 'en' => 'Copy link', 'pt' => 'Copiar link' ),
 		'art_copied'       => array( 'en' => 'Copied!', 'pt' => 'Copiado!' ),
-		'art_author_bio'   => array( 'en' => 'I made my first investment in 2012 and today I invest in ETFs, shares and crypto. I created HowToInvest to explain, in plain language, what I could not find when I started. I am a private investor with no financial certification: this is education, never advice.', 'pt' => 'Fiz o meu primeiro investimento em 2012 e hoje invisto em ETF, ações e cripto. Criei o HowToInvest para explicar, em linguagem simples, o que não encontrei quando comecei. Sou investidor particular, sem certificação financeira: isto é educação, nunca aconselhamento.' ),
+		'art_author_bio'   => array( 'en' => 'I have been investing for more than 10 years, today in ETFs, shares and crypto. I created HowToInvest to explain, in plain language, what I could not find when I started. I am a private investor with no financial certification: this is education, never advice.', 'pt' => 'Invisto há mais de 10 anos, hoje em ETF, ações e cripto. Criei o HowToInvest para explicar, em linguagem simples, o que não encontrei quando comecei. Sou investidor particular, sem certificação financeira: isto é educação, nunca aconselhamento.' ),
 		'sub_glossary'     => array( 'en' => 'The essential terms, explained without jargon.', 'pt' => 'Os termos essenciais, explicados sem jargão.' ),
 		'sub_news'         => array( 'en' => "Calm reads on what's happening in the markets — and what it means for you.", 'pt' => 'Leituras calmas do que acontece nos mercados — e do que isso significa para ti.' ),
 		'back_learn'       => array( 'en' => '← Learn', 'pt' => '← Aprender' ),
@@ -507,8 +507,8 @@ function strings(): array {
 		'about_why_p2'     => array( 'en' => 'An American investing in America is not in the same position as someone in Europe buying American or Asian companies. Your country, your age and the way you think all change the picture, and most of what is written ignores that.', 'pt' => 'Um americano que investe na América não está na mesma posição de quem investe a partir da Europa em empresas americanas ou asiáticas. O país, a idade e a forma de pensar de cada um mudam a perspetiva, e quase tudo o que se escreve ignora isso.' ),
 		'about_why_p3'     => array( 'en' => 'HowToInvest exists to fill that gap: it helps you understand your profile and the markets, so that the decisions are your own.', 'pt' => 'O HowToInvest existe para preencher essa falha: ajuda-te a compreender o teu perfil e os mercados, para que as decisões sejam tuas.' ),
 		'about_founder_name' => array( 'en' => 'Luís Marques', 'pt' => 'Luís Marques' ),
-		'about_founder_role' => array( 'en' => 'Private investor since 2012 · Web developer', 'pt' => 'Investidor particular desde 2012 · Programador web' ),
-		'about_founder_bio'  => array( 'en' => 'My first investment was in Facebook, in 2012, when the company went public. In 2016 I opened an account with eToro, and over time I moved to the brokers that suit how I invest: today I use XTB and DEGIRO, and I invest in ETFs, shares and crypto. The lesson that marked me most was learning to live with good and bad decisions, without getting carried away by the first or lost in the second. I am a private investor with no financial certification: what I write is education, not advice. Some broker pages contain partner links, always labelled.', 'pt' => 'O meu primeiro investimento foi no Facebook, em 2012, quando a empresa entrou em bolsa. Em 2016 abri conta na eToro e, com o tempo, mudei para as corretoras que mais se ajustam à forma como invisto: hoje uso a XTB e a DEGIRO, e invisto em ETF, ações e cripto. A lição que mais me marcou foi aprender a viver com boas e más decisões, sem me iludir com as primeiras nem me perder com as segundas. Sou investidor particular, sem certificação financeira: o que escrevo é educação, não aconselhamento. Algumas páginas sobre corretoras têm links de parceiros, sempre assinalados.' ),
+		'about_founder_role' => array( 'en' => 'Private investor for 10+ years · Web developer', 'pt' => 'Investidor particular há mais de 10 anos · Programador web' ),
+		'about_founder_bio'  => array( 'en' => 'My first investment was in Facebook shares, through eToro, where I opened my first account. Over time I moved to the brokers that suit how I invest: today I use XTB and DEGIRO, and I invest in ETFs, shares and crypto. The lesson that marked me most was learning to live with good and bad decisions, without getting carried away by the first or lost in the second. I am a private investor with no financial certification: what I write is education, not advice. Some broker pages contain partner links, always labelled.', 'pt' => 'O meu primeiro investimento foi em ações do Facebook, através da eToro, onde abri a minha primeira conta. Com o tempo, mudei para as corretoras que mais se ajustam à forma como invisto: hoje uso a XTB e a DEGIRO, e invisto em ETF, ações e cripto. A lição que mais me marcou foi aprender a viver com boas e más decisões, sem me iludir com as primeiras nem me perder com as segundas. Sou investidor particular, sem certificação financeira: o que escrevo é educação, não aconselhamento. Algumas páginas sobre corretoras têm links de parceiros, sempre assinalados.' ),
 		'about_linkedin'   => array( 'en' => 'LinkedIn', 'pt' => 'LinkedIn' ),
 		'about_coffee'     => array( 'en' => 'Buy me a coffee', 'pt' => 'Compra-me um café' ),
 		'about_goals_h'    => array( 'en' => 'Project goals', 'pt' => 'Objetivos do projeto' ),
@@ -806,7 +806,7 @@ function schema_author_person( array $author, \WP_Post $post ): array {
 		'name'        => 'Luís Marques',
 		'url'         => $url,
 		'jobTitle'    => $pt ? 'Programador web' : 'Web developer',
-		'description' => $pt ? 'Investidor particular desde 2012.' : 'Private investor since 2012.',
+		'description' => $pt ? 'Investidor particular há mais de 10 anos.' : 'Private investor for over 10 years.',
 		'knowsAbout'  => $pt
 			? array( 'Investimento', 'Finanças pessoais', 'Alocação de ativos', 'Diversificação de carteira', 'Literacia financeira' )
 			: array( 'Investing', 'Personal finance', 'Asset allocation', 'Portfolio diversification', 'Financial literacy' ),
