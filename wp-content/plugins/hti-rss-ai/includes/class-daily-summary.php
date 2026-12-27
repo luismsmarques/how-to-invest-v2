@@ -135,11 +135,18 @@ class Daily_Summary {
 			if ( false === $updated || ( $now - (int) $updated ) > self::WINDOW || (int) ( $group->size ?? 0 ) < 1 ) {
 				continue;
 			}
+			if ( 0 === Newsworthy::interest( (string) ( $group->label ?? '' ) ) ) {
+				continue; // Fund commentary, livestreams, football: not this site's news.
+			}
 			$out[] = $group;
 		}
 		usort(
 			$out,
 			static function ( $a, $b ) {
+				$by_interest = Newsworthy::interest( (string) ( $b->label ?? '' ) ) <=> Newsworthy::interest( (string) ( $a->label ?? '' ) );
+				if ( 0 !== $by_interest ) {
+					return $by_interest;
+				}
 				$by_size = (int) $b->size <=> (int) $a->size;
 				return 0 !== $by_size ? $by_size : ( (int) $b->id <=> (int) $a->id );
 			}
@@ -156,9 +163,12 @@ class Daily_Summary {
 	 */
 	public static function topic( object $group, array $items ): array {
 		$list = array();
-		foreach ( array_slice( $items, 0, self::ITEMS_PER_TOPIC ) as $item ) {
+		foreach ( $items as $item ) {
+			if ( count( $list ) >= self::ITEMS_PER_TOPIC ) {
+				break;
+			}
 			$title = trim( (string) ( $item->title ?? '' ) );
-			if ( '' === $title ) {
+			if ( '' === $title || Newsworthy::is_noise( $title ) ) {
 				continue;
 			}
 			$list[] = array(
