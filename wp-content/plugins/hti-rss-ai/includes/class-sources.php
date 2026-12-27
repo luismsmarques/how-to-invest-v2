@@ -39,7 +39,7 @@ final class Sources {
 			if ( ! is_array( $source ) || empty( $source['url'] ) || ! is_string( $source['url'] ) ) {
 				continue;
 			}
-			$url = trim( $source['url'] );
+			$url = trim( html_entity_decode( $source['url'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ); // Feeds store `&amp;`.
 			if ( self::is_redirect( $url ) ) {
 				if ( null === $resolver || $resolved >= self::MAX_RESOLVE ) {
 					continue;

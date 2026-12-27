@@ -17,7 +17,7 @@ $u = static fn( array $list ) => array_column( $list, 'url' );
 rssai_ok( array() === Sources::clean( array( $s( 'https://www.reuters.com' ), $s( 'https://apnews.com/' ) ) ), 'a home page is not a source' );
 rssai_ok( array() === Sources::clean( array( $s( 'https://live.euronext.com/a/12917105_1.jpg' ), $s( 'javascript:alert(1)' ), 'junk', array( 'title' => 'no url' ) ) ), 'images, other schemes and junk are dropped' );
 rssai_ok( array( 'https://www.youtube.com/watch?v=abc' ) === $u( Sources::clean( array( $s( 'https://www.youtube.com/watch?v=abc&utm_source=x' ) ) ) ), 'the query that names the page stays, the campaign goes' );
-rssai_ok( array( 'https://www.bbc.co.uk/news/articles/c1' ) === $u( Sources::clean( array( $s( 'https://www.bbc.co.uk/news/articles/c1' ), $s( 'https://www.bbc.co.uk/news/articles/c1?at_medium=RSS&at_campaign=rss' ) ) ) ), 'the same page is listed once' );
+rssai_ok( array( 'https://www.bbc.co.uk/news/articles/c1' ) === $u( Sources::clean( array( $s( 'https://www.bbc.co.uk/news/articles/c1' ), $s( 'https://www.bbc.co.uk/news/articles/c1?at_medium=RSS&at_campaign=rss' ), $s( 'https://www.bbc.co.uk/news/articles/c1?at_medium=RSS&amp;at_campaign=rss' ) ) ) ), 'the same page is listed once' );
 
 $redirect = 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZ';
 rssai_ok( array() === Sources::clean( array( $s( $redirect ) ) ), 'a temporary redirect is dropped when it cannot be resolved' );
