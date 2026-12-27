@@ -27,6 +27,11 @@ class Grouping {
 	private const MAX_ITEMS = 500;
 
 	/**
+	 * Embeddings read from the database at a time.
+	 */
+	private const VECTOR_CHUNK = 25;
+
+	/**
 	 * Wall-clock budget (seconds) for one interactive "Group now" click.
 	 * A run over a big backlog — embeddings backfill included — can outlive a
 	 * shared host's execution limit, and PHP then dies with the generic
@@ -122,9 +127,9 @@ class Grouping {
 					// Only what the clustering reads: a SELECT * here hauled
 					// transcripts and other unused columns for 500 items into
 					// one request, which is how a big batch runs out of memory.
-					'fields'   => $use_emb
-						? array( 'id', 'title', 'description', 'published_at', 'embedding' )
-						: array( 'id', 'title', 'description', 'published_at' ),
+					// The vectors come separately, a few at a time: 500 of them as
+					// JSON in one result set is what exhausted 256 MB.
+					'fields'   => array( 'id', 'title', 'description', 'published_at' ),
 				)
 			);
 			if ( count( $items ) < 1 ) {
@@ -137,11 +142,15 @@ class Grouping {
 			foreach ( $items as $item ) {
 				$id            = (int) $item->id;
 				$tokens[ $id ] = self::tokenize( $item->title . ' ' . $item->description );
-				$vecs[ $id ]   = $use_emb ? self::decode_vector( $item->embedding ?? '' ) : null;
+				$vecs[ $id ]   = null;
 				$times[ $id ]  = self::ts( (string) ( $item->published_at ?? '' ) );
-				// The decoded vector is what the run uses — drop the raw JSON
-				// (tens of KB per item) instead of holding both in memory.
-				unset( $item->embedding );
+			}
+			if ( $use_emb ) {
+				foreach ( array_chunk( array_keys( $vecs ), self::VECTOR_CHUNK ) as $ids ) {
+					foreach ( Items::embeddings( $ids ) as $id => $json ) {
+						$vecs[ $id ] = self::pack_vector( $json );
+					}
+				}
 			}
 
 			// Existing recent open groups for this language and their member token
@@ -289,13 +298,15 @@ class Grouping {
 	}
 
 	/**
-	 * Decode a stored embedding (JSON array of floats) to a numeric vector, or
-	 * null when absent/invalid.
+	 * A stored embedding (JSON array of floats) as a packed binary string, or
+	 * null when absent/invalid. Four bytes per number instead of the sixteen a
+	 * PHP array takes: 12 KB rather than 49 KB for a 3072-dimension vector, and
+	 * a run holds hundreds of them. Stored at unit length, so that comparing two
+	 * is a plain dot product. Pure; testable.
 	 *
 	 * @param string $json Stored embedding.
-	 * @return array<int,float>|null
 	 */
-	private static function decode_vector( string $json ): ?array {
+	public static function pack_vector( string $json ): ?string {
 		if ( '' === $json ) {
 			return null;
 		}
@@ -303,7 +314,37 @@ class Grouping {
 		if ( ! is_array( $vec ) || ! $vec ) {
 			return null;
 		}
-		return array_map( 'floatval', array_values( $vec ) );
+		$vec = array_map( 'floatval', array_values( $vec ) );
+		$sum = 0.0;
+		foreach ( $vec as $x ) {
+			$sum += $x * $x;
+		}
+		if ( $sum <= 0.0 ) {
+			return null;
+		}
+		$norm = sqrt( $sum );
+		foreach ( $vec as $i => $x ) {
+			$vec[ $i ] = $x / $norm;
+		}
+		return pack( 'g*', ...$vec );
+	}
+
+	/**
+	 * A vector ready for arithmetic: unpacks a packed one, passes an array
+	 * through, null for anything else. Pure; testable.
+	 *
+	 * @param mixed $vec Packed vector, array or null.
+	 * @return array<int,float>|null
+	 */
+	public static function unpack_vector( $vec ): ?array {
+		if ( is_array( $vec ) ) {
+			return $vec;
+		}
+		if ( ! is_string( $vec ) || '' === $vec || 0 !== strlen( $vec ) % 4 ) {
+			return null;
+		}
+		$out = unpack( 'g*', $vec );
+		return is_array( $out ) ? array_values( $out ) : null;
 	}
 
 	/**
@@ -345,7 +386,7 @@ class Grouping {
 				$set = self::tokenize( $member->title . ' ' . $member->description );
 				if ( $set ) {
 					$members[] = $set;
-					$vecs[]    = $with_vecs ? self::decode_vector( $member->embedding ?? '' ) : null;
+					$vecs[]    = $with_vecs ? self::pack_vector( (string) ( $member->embedding ?? '' ) ) : null;
 					unset( $member->embedding );
 					$mts       = self::ts( (string) ( $member->published_at ?? '' ) );
 					if ( null !== $mts && ( null === $newest || $mts > $newest ) ) {
@@ -404,7 +445,7 @@ class Grouping {
 	 * no vectors are supplied. Pure; testable.
 	 *
 	 * @param array<string,bool>                                                                     $set          Candidate token set.
-	 * @param array<int,float>|null                                                                  $vec          Candidate embedding, or null.
+	 * @param array<int,float>|string|null                                                           $vec          Candidate embedding (array or packed), or null.
 	 * @param array<int,array{gid?:int,members:array<int,array<string,bool>>,vecs?:array<int,mixed>}> $groups       Groups with member tokens/vecs.
 	 * @param array<string,float>                                                                     $idf          Token weights.
 	 * @param float                                                                                   $threshold    Lexical join threshold.
@@ -413,10 +454,12 @@ class Grouping {
 	 * @param float                                                                                   $span_secs    Max allowed distance in seconds between the candidate and a group's newest item (0 = no gate).
 	 * @return array{index:int,sim:float,qualifies:bool}
 	 */
-	public static function best_group_hybrid( array $set, ?array $vec, array $groups, array $idf, float $threshold, float $emb_threshold, ?int $cand_ts = null, float $span_secs = 0 ): array {
+	public static function best_group_hybrid( array $set, $vec, array $groups, array $idf, float $threshold, float $emb_threshold, ?int $cand_ts = null, float $span_secs = 0 ): array {
 		$best      = -1;
 		$best_rank = -1.0;
 		$qualifies = false;
+		$unit      = is_string( $vec ); // Packed vectors have unit length.
+		$vec       = self::unpack_vector( $vec );
 		foreach ( $groups as $index => $group ) {
 			// Recency gate: never join a group whose newest item is more than the
 			// allowed span away in time — keeps old news out of a recent story.
@@ -429,8 +472,9 @@ class Grouping {
 			$mvecs      = $group['vecs'] ?? array();
 			foreach ( $group['members'] as $mi => $member ) {
 				$lex     = self::weighted_sim( $set, $member, $idf );
-				$has_cos = is_array( $vec ) && isset( $mvecs[ $mi ] ) && is_array( $mvecs[ $mi ] );
-				$cos     = $has_cos ? self::cosine( $vec, $mvecs[ $mi ] ) : 0.0;
+				$other   = null === $vec ? null : self::unpack_vector( $mvecs[ $mi ] ?? null );
+				$has_cos = null !== $other;
+				$cos     = $has_cos ? ( $unit && is_string( $mvecs[ $mi ] ) ? self::dot( $vec, $other ) : self::cosine( $vec, $other ) ) : 0.0;
 				$rank    = max( $lex, $has_cos ? $cos : 0.0 );
 				if ( $rank > $group_rank ) {
 					$group_rank = $rank;
@@ -450,6 +494,23 @@ class Grouping {
 			'sim'       => $best_rank < 0 ? 0.0 : $best_rank,
 			'qualifies' => $qualifies,
 		);
+	}
+
+	/**
+	 * Cosine similarity of two unit-length vectors: their dot product. Pure.
+	 *
+	 * @param array<int,float> $a First vector.
+	 * @param array<int,float> $b Second vector.
+	 */
+	private static function dot( array $a, array $b ): float {
+		if ( count( $a ) !== count( $b ) ) {
+			return self::cosine( $a, $b );
+		}
+		$dot = 0.0;
+		foreach ( $a as $i => $x ) {
+			$dot += $x * $b[ $i ];
+		}
+		return $dot;
 	}
 
 	/**

@@ -208,7 +208,20 @@ rssai_ok( str_contains( $fsrc, 'Grouping::run( microtime( true ) + self::BUDGET_
 rssai_ok( str_contains( $gsrc, "'fields'" ), 'the new-items batch requests lean columns' );
 rssai_ok( str_contains( $gsrc, 'Groups::items( (int) $group->id, $fields )' ), 'group members are read with lean columns too' );
 rssai_ok( str_contains( $gsrc, "array( 'id', 'title', 'description', 'published_at', 'embedding' )" ), 'the lean read is exactly the columns the clustering uses' );
-rssai_ok( substr_count( $gsrc, 'unset( $item->embedding )' ) + substr_count( $gsrc, 'unset( $member->embedding )' ) >= 2, 'raw embedding JSON is freed once decoded' );
+rssai_ok( str_contains( $gsrc, 'unset( $member->embedding )' ), 'a member\'s raw embedding JSON is freed once decoded' );
+rssai_ok( str_contains( $gsrc, 'Items::embeddings( $ids )' ) && str_contains( $gsrc, 'self::VECTOR_CHUNK' ), 'the batch\'s vectors are read a few at a time, never in one result set' );
+
+// 27 Dec 2026: 500 JSON vectors in one result set still exhausted 256 MB.
+$packed = Grouping::pack_vector( '[3,0,-4]' );
+$back   = (array) Grouping::unpack_vector( $packed );
+rssai_ok( 12 === strlen( (string) $packed ) && abs( $back[0] - 0.6 ) < 1e-6 && abs( $back[2] + 0.8 ) < 1e-6, 'a packed vector takes four bytes a number and keeps its direction, at unit length' );
+rssai_ok( null === Grouping::pack_vector( '' ) && null === Grouping::pack_vector( 'junk' ) && null === Grouping::unpack_vector( 'abc' ) && null === Grouping::unpack_vector( null ), 'a missing or broken vector is null, not an error' );
+$g_packed                   = $g_sem;
+$g_packed[0]['vecs'][0]     = Grouping::pack_vector( '[1,0,0]' );
+$hp                         = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::pack_vector( '[1,0,0]' ), $g_packed, $idf_empty, 0.4, 0.82 );
+rssai_ok( $hp['qualifies'] && 0 === $hp['index'], 'packed vectors match like arrays' );
+$near = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::pack_vector( '[3,4,0]' ), $g_packed, $idf_empty, 0.4, 0.82 );
+rssai_ok( ! $near['qualifies'], 'packed: a cosine of 0.6 stays below the threshold whatever the lengths' );
 
 rssai_ok( str_contains( $psrc, 'wp_raise_memory_limit' ), '"Group now" raises the memory limit like an admin screen' );
 rssai_ok( str_contains( $psrc, "Logger::watch_fatals( 'Group now' )" ), '"Group now" arms the fatal watch' );
