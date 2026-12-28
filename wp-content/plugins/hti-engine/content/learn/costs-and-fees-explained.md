@@ -26,6 +26,8 @@ Costs come in a few shapes: a charge for running an [glossary:investment-fund|fu
 ## Why do small numbers add up?
 The same [glossary:compound-interest|compounding] that grows your money also works on costs. A fee skims a little off every year, and the amount it skims grows alongside your balance. Over decades, a seemingly tiny difference in cost can quietly change where you end up.
 
+Here is an illustrative example. Someone invests €10,000 once and leaves it for 30 years, with growth of 6% a year before fees. With fees of 0.2% a year, the final amount is about €54,271. With fees of 1.5% a year, it is about €37,453. Same money, same growth, almost €17,000 less. Each fee is subtracted from the yearly growth, inflation and tax are left out, and real returns go up and down.
+
 ## Which part of cost can I control?
 Markets are uncertain; costs are not. They are one of the few levers you hold with near-certainty, which is why long-term thinking tends to favour keeping them low and being aware of what you are paying for. Comparing what platforms actually charge is part of that control — our factual [page:best-brokers-in-portugal|comparison of brokers available in Portugal] lays the costs out side by side.
 
@@ -58,6 +60,8 @@ Os custos surgem de algumas formas: um encargo por gerir um [glossary:investment
 
 ## Porque é que os números pequenos se acumulam?
 Os mesmos [glossary:compound-interest|juros compostos] que fazem o teu dinheiro crescer também trabalham sobre os custos. Uma comissão tira um pouco todos os anos, e o que tira cresce a par do teu saldo. Ao longo de décadas, uma diferença de custo aparentemente minúscula pode mudar, em silêncio, onde acabas.
+
+Um exemplo ilustrativo: alguém investe 10 000 € de uma vez e não lhes toca durante 30 anos, com um crescimento de 6% ao ano antes de custos. Com custos de 0,2% ao ano, acaba com cerca de 54 271 €. Com custos de 1,5% ao ano, acaba com cerca de 37 453 €. O mesmo dinheiro, o mesmo crescimento, quase 17 000 € a menos. Os custos são subtraídos ao crescimento anual, a inflação e os impostos ficam de fora, e os rendimentos reais sobem e descem.
 
 ## Que parte do custo posso controlar?
 Os mercados são incertos; os custos não. São das poucas alavancas que tens com quase-certeza, e é por isso que o pensamento de longo prazo tende a preferir mantê-los baixos e ter consciência do que estás a pagar. Comparar o que as plataformas cobram faz parte desse controlo — a nossa [page:pt/melhores-corretoras-em-portugal|comparação factual de corretoras disponíveis em Portugal] põe os custos lado a lado.

@@ -1,0 +1,132 @@
+[
+ {
+  "voice": "A one and a half percent fee sounds tiny. In this example, over thirty years, it costs more than the money you put in.",
+  "cues": [
+   [
+    0,
+    "A 1.5% fee sounds tiny."
+   ],
+   [
+    3.15,
+    "In this example, over 30 years,"
+   ],
+   [
+    5.25,
+    "it costs more than the money you put in."
+   ]
+  ]
+ },
+ {
+  "voice": "Here's an example. Two people each invest ten thousand, once, and leave it alone for thirty years. Both grow six percent a year, before fees.",
+  "cues": [
+   [
+    0,
+    "Here's an example."
+   ],
+   [
+    1.35,
+    "Two people each invest $10,000, once,"
+   ],
+   [
+    4.2,
+    "and leave it alone for 30 years."
+   ],
+   [
+    6.95,
+    "Both grow 6% a year, before fees."
+   ]
+  ]
+ },
+ {
+  "voice": "The first pays zero point two percent a year, and ends with about fifty-four thousand. The second pays one point five percent, and ends with about thirty-seven thousand.",
+  "cues": [
+   [
+    0,
+    "The first pays 0.2% a year,"
+   ],
+   [
+    2.8,
+    "and ends with about $54,000."
+   ],
+   [
+    5.95,
+    "The second pays 1.5%,"
+   ],
+   [
+    8.2,
+    "and ends with about $37,000."
+   ]
+  ]
+ },
+ {
+  "voice": "Same money. Same growth. Almost seventeen thousand less. Fees compound too, just like returns do.",
+  "cues": [
+   [
+    0,
+    "Same money."
+   ],
+   [
+    1.15,
+    "Same growth."
+   ],
+   [
+    2.15,
+    "Almost $17,000 less."
+   ],
+   [
+    4.85,
+    "Fees compound too,"
+   ],
+   [
+    6.3,
+    "just like returns do."
+   ]
+  ]
+ },
+ {
+  "voice": "So before you compare returns, look for three costs. What the fund charges. What the platform charges. And what each trade costs.",
+  "cues": [
+   [
+    0,
+    "So before you compare returns,"
+   ],
+   [
+    1.95,
+    "look for three costs."
+   ],
+   [
+    3.95,
+    "What the fund charges."
+   ],
+   [
+    5.65,
+    "What the platform charges."
+   ],
+   [
+    7.0,
+    "And what each trade costs."
+   ]
+  ]
+ },
+ {
+  "voice": "Nobody controls the market. You can check the cost. The full guide is at how to invest dot pro. This is education, not financial advice.",
+  "cues": [
+   [
+    0,
+    "Nobody controls the market."
+   ],
+   [
+    1.45,
+    "You can check the cost."
+   ],
+   [
+    3.45,
+    "The full guide is at howtoinvest.pro."
+   ],
+   [
+    5.75,
+    "This is education, not financial advice."
+   ]
+  ]
+ }
+]

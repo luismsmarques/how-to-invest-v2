@@ -1,0 +1,9 @@
+@font-face{font-family:P;font-weight:600;src:url(../wp-content/themes/howtoinvest/assets/fonts/poppins-600.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../wp-content/themes/howtoinvest/assets/fonts/poppins-700.woff2)}
+@font-face{font-family:J;font-weight:500;src:url(../wp-content/themes/howtoinvest/assets/fonts/plus-jakarta-sans-500.woff2)}
+@font-face{font-family:J;font-weight:700;src:url(../wp-content/themes/howtoinvest/assets/fonts/plus-jakarta-sans-700.woff2)}
+:root{--cream:#FFF6F1;--navy:#1E2147;--coral:#FF6B5E;--lilac:#7C5CFC;--ink:#2A2438;--soft:#6B6679;--line:#EBD9D0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:J;font-weight:500;color:var(--ink);background:#888}
+h1,h2,.n{font-family:P;font-weight:700;letter-spacing:-.02em;line-height:1.08;color:var(--navy)}
+.n{font-variant-numeric:tabular-nums}
