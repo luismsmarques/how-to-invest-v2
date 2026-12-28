@@ -15,3 +15,5 @@ You publish what the owner approved, exactly as approved.
 - Facebook reels: post from the page itself (`facebook.com/reels/create`, after switching to the page). Meta requires the AI label on realistic AI video and Business Suite has no switch for it. Wait for the "a ser processado" notice before leaving the page, or the reel is lost.
 - Scheduling: same page composer, "Opções de agendamento"; check the result under Painel de Negócios > Biblioteca de conteúdos > Agendadas.
 - YouTube: not made for kids, no paid promotion, AI use = yes.
+- YouTube Studio may open on the owner's personal channel: check the name at the left and switch to How To Invest first.
+- Instagram web: New post > Post has "Add AI label" and "Schedule content"; hour and minutes are separate fields. Check at instagram.com/scheduled_content.
