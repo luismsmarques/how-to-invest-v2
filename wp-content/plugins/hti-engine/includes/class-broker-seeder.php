@@ -764,7 +764,9 @@ class Broker_Seeder {
 					'desc'  => 'Regulated platforms where residents of Portugal can hold a small crypto slice next to their investments. Educational comparison, not advice.',
 				),
 				'content' => self::paragraph( 'In the educational portfolios on this site, crypto only ever appears as a tiny, optional slice — it is young and very volatile. For a profile that chooses to hold that slice, these are the regulated platforms from our comparison that offer it next to ordinary investments.' )
-					. $sc( 'crypto' ),
+					. $sc( 'crypto' )
+					. self::heading( 'What about tax?' )
+					. self::phtml( 'If you live in Portugal, selling crypto for euros goes on your IRS return. As a rule, a gain pays 28% if you held for less than 365 days and nothing from then on, with some conditions, and the sale is declared either way. Our guide explains <a href="/learn/how-to-declare-crypto-in-portugal/">how to declare crypto in Portugal</a>, with examples. This is education, not tax advice.' ),
 				'pt'      => array(
 					'title'   => 'Melhores corretoras para cripto',
 					'seo'     => array(
@@ -772,7 +774,9 @@ class Broker_Seeder {
 						'desc'  => 'Plataformas reguladas onde residentes em Portugal podem deter uma fatia pequena de cripto ao lado dos investimentos. Comparação educativa, não é aconselhamento.',
 					),
 					'content' => self::paragraph( 'Nas carteiras educativas deste site, a cripto só aparece como uma fatia minúscula e opcional — é jovem e muito volátil. Para um perfil que escolhe ter essa fatia, estas são as plataformas reguladas da nossa comparação que a oferecem ao lado dos investimentos normais.' )
-						. $sc( 'crypto' ),
+						. $sc( 'crypto' )
+						. self::heading( 'E os impostos?' )
+						. self::phtml( 'Se vives em Portugal, vender criptomoedas por euros entra no IRS. Em regra, o ganho paga 28% se as tiveste menos de 365 dias e não paga nada a partir daí, com algumas condições, e a venda declara-se nos dois casos. O nosso guia explica <a href="/pt/learn/declarar-criptomoedas-no-irs/">como declarar criptomoedas no IRS</a>, com exemplos. Isto é educação, não é aconselhamento fiscal.' ),
 				),
 			),
 			array(
