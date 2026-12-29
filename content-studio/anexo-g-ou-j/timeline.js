@@ -1,0 +1,12 @@
+// Seconds in the finished video. Narration runs at 1.07x.
+const K=1.07,O=[.1,6.4,13.85,23.7],END=33;
+const L=[
+[0,[0,'Fizeste'],[.5,'vendas']],[0,[.88,'de'],[1.08,'ações'],[1.56,'ou'],[1.94,'ETF?']],[0,[2.92,'O anexo'],[3.54,'G'],[3.8,'ou o'],[4.08,'J']],[0,[4.72,'decide-se'],[5.4,'com']],[0,[5.64,'duas'],[5.88,'perguntas.']],
+[1,[0,'Primeira:']],[1,[1.0,'a'],[1.1,'empresa,'],[1.64,'ou o'],[2.36,'fundo,']],[1,[2.72,'tem'],[3.1,'sede'],[3.38,'em'],[3.48,'Portugal?']],[1,[4.5,'Então'],[4.8,'é o'],[5.2,'anexo'],[5.62,'G.']],[1,[6.36,'Seja'],[6.58,'qual'],[6.76,'for']],[1,[6.98,'a'],[7.16,'corretora.']],
+[2,[0,'É'],[.24,'estrangeiro?']],[2,[1.3,'Vê'],[1.42,'por'],[1.64,'onde']],[2,[1.76,'passou'],[2.04,'a'],[2.22,'venda.']],[2,[3.02,'Pela'],[3.18,'sucursal']],[2,[3.66,'portuguesa']],[2,[4.22,'de uma'],[4.5,'corretora:']],[2,[5.44,'em'],[5.58,'regra,']],[2,[6.24,'também'],[6.5,'é o'],[6.8,'G.']],[2,[7.46,'Sem'],[7.7,'passar'],[8.06,'por uma']],[2,[8.4,'sucursal'],[8.88,'cá:']],[2,[9.54,'é o'],[9.76,'J.']],
+[3,[0,'Atenção:']],[3,[1.02,'a'],[1.14,'corretora'],[1.6,'pode'],[1.8,'ter']],[3,[2.05,'sucursal'],[2.62,'cá,']],[3,[2.86,'e a tua'],[3.56,'conta'],[3.88,'estar']],[3,[4.12,'lá'],[4.42,'fora.']],[3,[5.08,'Confirma'],[5.64,'no'],[5.78,'contrato.']],[3,[6.48,'E'],[6.76,'guarda'],[7.12,'isto,']],[3,[7.54,'para'],[7.8,'quando'],[7.96,'fores']],[3,[8.3,'entregar'],[8.58,'o'],[8.76,'IRS.']]];
+const caps=L.map(([l,...w])=>w.map(([s,x])=>[O[l]+s/K,x]));caps.forEach((c,i)=>c.end=Math.min(caps[i+1]?caps[i+1][0][0]:END,c[c.length-1][0]+1.2));
+const R='<span style="color:#FF8A7E">',H='<small style="margin:0 0 14px">';
+const T={caps,legal:29.9,note:[16.6,29.9,'Títulos estrangeiros guardados num banco português são um caso à parte: vê o guia'],
+big:[[0,2.8,140,'Anexo G<br>'+R+'ou J?</span><small>Vendas de ações e ETF</small>'],[2.8,6.3,140,'2 perguntas'],[7.3,10.55,112,H+'1. A empresa ou o fundo</small>Tem sede<br>em Portugal?'],[10.6,13.8,140,'Sim: anexo '+R+'G</span><small>seja qual for a corretora</small>'],[13.95,16.6,112,H+'2. É estrangeiro</small>Por onde foi<br>a venda?'],[16.65,20.8,104,'Por uma sucursal<br>portuguesa: '+R+'G</span><small>em regra</small>'],[20.85,23.6,92,'Sem passar por<br>uma sucursal cá: '+R+'J</span>'],[24.7,28.4,104,'Sucursal cá,<br>'+R+'conta lá fora?</span>'],[28.4,29.9,112,'Confirma<br>no contrato'],[29.9,33,124,'Guarda para<br>o teu IRS']],
+tags:[]};
