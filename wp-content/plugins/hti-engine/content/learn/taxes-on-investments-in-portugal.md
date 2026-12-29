@@ -26,6 +26,8 @@ When you sell an investment for more than it cost, the profit is a [glossary:cap
 ## Does holding for longer change the rate?
 Yes. Since June 2024, part of the gain on listed securities and open-ended funds is left out of the calculation: 10% if held for more than 2 and less than 5 years, 20% from 5 to less than 8 years, and 30% from 8 years on. That takes the effective rate from 28% to 25.2%, 22.4% and 19.6%. The step-by-step version, with an example, is in [learn:how-to-declare-stocks-and-etfs-in-portugal|how to declare shares and ETFs].
 
+Crypto follows another rule: in general, the gain stops being taxed from 365 days on, provided the buyer is in the EU, the EEA or a country with a tax agreement with Portugal. See [learn:how-to-declare-crypto-in-portugal|how to declare crypto].
+
 ## What is "englobamento", and when would you choose it?
 Instead of the flat 28%, you may opt to add investment income to your other income and pay your marginal IRS rates on everything — worthwhile mainly for lower incomes, where the marginal rate sits below 28%. Losses already reduce the gains of the same year without it; what englobamento adds is the option to carry a negative balance forward for five years. It is a yearly choice, made on the return.
 
@@ -64,6 +66,8 @@ Quando vendes um investimento por mais do que custou, o lucro é uma [glossary:c
 
 ## Manter durante mais tempo muda a taxa?
 Muda. Desde junho de 2024, uma parte do ganho em títulos cotados e fundos abertos fica de fora das contas: 10% se os tiveste mais de 2 e menos de 5 anos, 20% de 5 a menos de 8 anos e 30% a partir dos 8 anos. A taxa efetiva passa de 28% para 25,2%, 22,4% e 19,6%. A versão passo a passo, com um exemplo, está em [learn:how-to-declare-stocks-and-etfs-in-portugal|como declarar ações e ETF no IRS].
+
+As criptomoedas seguem outra regra: em geral, o ganho deixa de pagar imposto a partir dos 365 dias, desde que o comprador esteja na UE, no EEE ou num país com acordo fiscal com Portugal. Vê [learn:how-to-declare-crypto-in-portugal|como declarar criptomoedas no IRS].
 
 ## O que é o englobamento, e quando o escolherias?
 Em vez dos 28% fixos, podes optar por juntar os rendimentos de investimento aos restantes e pagar as tuas taxas marginais de IRS sobre tudo — vale a pena sobretudo em rendimentos mais baixos, onde a taxa marginal fica abaixo dos 28%. As perdas já descontam nos ganhos do mesmo ano sem englobamento; o que ele acrescenta é poderes usar um saldo negativo nos cinco anos seguintes. É uma escolha anual, feita na declaração.
