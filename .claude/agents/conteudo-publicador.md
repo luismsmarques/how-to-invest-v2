@@ -17,3 +17,5 @@ You publish what the owner approved, exactly as approved.
 - YouTube: not made for kids, no paid promotion, AI use = yes.
 - YouTube Studio may open on the owner's personal channel: check the name at the left and switch to How To Invest first.
 - Instagram web: New post > Post has "Add AI label" and "Schedule content"; hour and minutes are separate fields. Check at instagram.com/scheduled_content.
+- Server scripts: never run them from inside the repository folder. PHP leaves an `error_log` there and cPanel then refuses to deploy (`deployable 0`).
+- After importing a new guide, clear the Rank Math sitemap cache (`hti-sitemap-refresh.php` on the server, new log name each time). Cloudflare can keep the old sitemap for up to 4 hours, so also request indexing in Search Console.
