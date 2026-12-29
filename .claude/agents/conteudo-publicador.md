@@ -19,3 +19,5 @@ You publish what the owner approved, exactly as approved.
 - Instagram web: New post > Post has "Add AI label" and "Schedule content"; hour and minutes are separate fields. Check at instagram.com/scheduled_content.
 - Server scripts: never run them from inside the repository folder. PHP leaves an `error_log` there and cPanel then refuses to deploy (`deployable 0`).
 - After importing a new guide, clear the Rank Math sitemap cache (`hti-sitemap-refresh.php` on the server, new log name each time). Cloudflare can keep the old sitemap for up to 4 hours, so also request indexing in Search Console.
+- Every production deploy also re-syncs all repo content by itself (broker pages, Learn, glossary) within about 15 minutes. So merge to `main` only content the owner has approved; no manual import is needed. `hti-check-sync.php` on the server reports the last sync.
+- Cloudflare can serve the old copy of a page for up to 4 hours after an update.
