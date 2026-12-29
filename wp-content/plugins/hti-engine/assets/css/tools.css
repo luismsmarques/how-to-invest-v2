@@ -496,6 +496,13 @@
 	gap: 14px;
 }
 
+.hti-tools-hub__also {
+	margin: 0;
+	font: 400 16px/1.6 var(--t-body-font);
+	color: var(--t-muted);
+	text-align: center;
+}
+
 .hti-minicard {
 	display: flex;
 	flex-direction: column;

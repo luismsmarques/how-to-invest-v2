@@ -668,12 +668,13 @@ class Broker_Seeder {
 				'pt'      => array(
 					'title'   => 'Melhores corretoras em Portugal',
 					'seo'     => array(
-						'title' => 'Melhores corretoras em Portugal %currentyear% — comparação de plataformas reguladas',
-						'desc'  => 'Comparação factual de plataformas de investimento reguladas disponíveis para residentes em Portugal: custos, produtos, regulação e para quem cada uma costuma fazer sentido. Educativo, com metodologia pública.',
+						'title' => 'Melhores corretoras em Portugal %currentyear%: como escolher',
+						'desc'  => 'Compara lado a lado as corretoras reguladas disponíveis em Portugal: custos, produtos, mínimo e regulador. Com metodologia pública e dados verificados.',
 					),
 					'content' => self::paragraph( 'Esta é uma comparação editorial e factual de plataformas de investimento disponíveis para residentes em Portugal. Todas as plataformas listadas são supervisionadas por um regulador europeu de primeira linha, e cada cartão mostra os mesmos factos verificáveis: regulação, produtos, mínimo, custos e se paga juros sobre o saldo.' )
 						. self::paragraph( 'É informação educativa com metodologia pública — não é aconselhamento financeiro nem uma recomendação pessoal. A plataforma certa depende do que precisas; as páginas por categoria abaixo estreitam a lista por uso.' )
-						. $sc(),
+						. $sc()
+						. self::pt_choose_portugal(),
 				),
 			),
 			array(
@@ -689,12 +690,13 @@ class Broker_Seeder {
 				'pt'      => array(
 					'title'   => 'Melhores corretoras para iniciantes',
 					'seo'     => array(
-						'title' => 'Melhores corretoras para iniciantes em Portugal %currentyear%',
-						'desc'  => 'Plataformas que costumam fazer sentido para quem investe pela primeira vez em Portugal: apps simples, frações de ações, mínimos baixos e custos claros. Comparação educativa, não é aconselhamento.',
+						'title' => 'Melhor corretora para iniciantes em Portugal %currentyear%',
+						'desc'  => 'O que costuma pesar na escolha da primeira corretora em Portugal: mínimo, custo por ordem, frações e regulador. Comparação educativa, com exemplos.',
 					),
 					'content' => self::paragraph( 'No início, a plataforma importa menos do que o hábito — mas uma app simples, frações de ações e um mínimo baixo tornam o hábito mais fácil de construir. Estas são as plataformas da nossa comparação que costumam fazer sentido para quem começa.' )
 						. self::paragraph( 'Se ainda não sabes que tipo de investidor és, o questionário gratuito de perfil de investidor é o sítio mais calmo para começar; esta página é informação educativa, não uma recomendação pessoal.' )
-						. $sc( 'beginners' ),
+						. $sc( 'beginners' )
+						. self::pt_choose_beginners(),
 				),
 			),
 			array(
@@ -709,11 +711,12 @@ class Broker_Seeder {
 				'pt'      => array(
 					'title'   => 'Melhores corretoras para ETFs',
 					'seo'     => array(
-						'title' => 'Melhores corretoras para ETFs em Portugal %currentyear% — custos comparados',
-						'desc'  => 'Onde quem investe em Portugal compra ETFs: plataformas comparadas por custos de ETFs, planos de poupança e gama de produtos. Comparação educativa, não é aconselhamento.',
+						'title' => 'Melhor corretora para ETF em Portugal %currentyear%: custos',
+						'desc'  => 'Corretoras para comprar ETF a partir de Portugal, comparadas por comissão, câmbio e planos automáticos. Com um exemplo de custos e a parte dos impostos.',
 					),
 					'content' => self::paragraph( 'Os ETFs são a forma como a maioria das carteiras de longo prazo detém classes de ativos inteiras numa só compra, por isso os custos de negociação de ETFs e os planos de poupança automáticos são o que separa as plataformas aqui. Esta comparação limita-se aos factos que cada plataforma publica.' )
-						. $sc( 'etfs' ),
+						. $sc( 'etfs' )
+						. self::pt_choose_etfs(),
 				),
 			),
 			array(
@@ -728,11 +731,12 @@ class Broker_Seeder {
 				'pt'      => array(
 					'title'   => 'Melhores corretoras para ações',
 					'seo'     => array(
-						'title' => 'Melhores corretoras para ações em Portugal %currentyear% — comparadas',
-						'desc'  => 'Plataformas para comprar ações individuais a partir de Portugal: acesso a mercados, custos e regulação comparados. Comparação educativa, não é aconselhamento.',
+						'title' => 'Melhores corretoras para ações em Portugal %currentyear%',
+						'desc'  => 'Corretoras para comprar ações a partir de Portugal, comparadas por comissões, câmbio, bolsas e regulador. Com um exemplo de custos e a parte dos impostos.',
 					),
 					'content' => self::paragraph( 'Nas ações individuais, o que varia entre plataformas é o acesso a mercados, os custos de negociação e as taxas de conversão cambial. A comparação abaixo mostra as plataformas da nossa lista que oferecem investimento em ações reais a residentes em Portugal.' )
-						. $sc( 'stocks' ),
+						. $sc( 'stocks' )
+						. self::pt_choose_stocks(),
 				),
 			),
 			array(
@@ -809,6 +813,120 @@ class Broker_Seeder {
 				),
 			),
 		);
+	}
+
+	/* -------------------------------------------------------------------------
+	 * Portuguese "how to choose" sections.
+	 *
+	 * Written for what people in Portugal type ("melhor corretora para…"), after
+	 * the comparison cards. No platform is named here, so no card label or CFD
+	 * warning is needed: the facts about each one stay in the cards and reviews.
+	 * ---------------------------------------------------------------------- */
+
+	/**
+	 * Pillar: how to choose, how to compare and the common questions.
+	 */
+	private static function pt_choose_portugal(): string {
+		return self::heading( 'Qual é a melhor corretora em Portugal?' )
+			. self::phtml( '<strong>Não há uma melhor corretora para toda a gente.</strong> Depende do que queres comprar, de quantas vezes por ano o fazes e do que pagas em cada operação. Por isso separámos a comparação por utilização:' )
+			. self::bullets_html(
+				array(
+					'Para começar, com valores pequenos: <a href="/pt/melhores-corretoras-para-iniciantes/">corretoras para iniciantes</a>.',
+					'Para reforçar todos os meses: <a href="/pt/melhores-corretoras-para-etfs/">corretoras para ETF</a>.',
+					'Para escolher empresas uma a uma: <a href="/pt/melhores-corretoras-para-acoes/">corretoras para ações</a>.',
+					'Para o dinheiro que espera na conta: <a href="/pt/melhores-corretoras-com-juros-sobre-o-saldo/">corretoras com juros sobre o saldo</a>.',
+				)
+			)
+			. self::heading( 'Como comparar corretoras?' )
+			. self::bullets_html(
+				array(
+					'<strong>Autorização:</strong> quem supervisiona a empresa e se pode prestar serviços em Portugal.',
+					'<strong>Custos:</strong> comissão por ordem, câmbio quando o título não está em euros e custos por ter a conta aberta. O nosso guia explica <a href="/pt/learn/custos-e-taxas-explicados/">os custos de investir</a>.',
+					'<strong>Produtos:</strong> se tem o que procuras. O resto pouco importa.',
+					'<strong>Impostos:</strong> que documentos dá para preencheres o IRS.',
+					'<strong>Apoio:</strong> em que língua, e por que meios.',
+				)
+			)
+			. self::heading( 'Perguntas frequentes' )
+			. self::h3( 'Como sei se uma corretora está autorizada em Portugal?' )
+			. self::paragraph( 'A CMVM publica no seu site os intermediários financeiros registados e as empresas europeias autorizadas a prestar serviços cá. Publica também alertas sobre entidades que não estão autorizadas. Procura o nome da empresa que aparece no contrato, e não só o nome da marca.' )
+			. self::pt_faq_insolvency()
+			. self::pt_faq_tax_account();
+	}
+
+	/**
+	 * Beginners: what tends to matter, with a worked cost example.
+	 */
+	private static function pt_choose_beginners(): string {
+		return self::heading( 'Qual é a melhor corretora para começar a investir?' )
+			. self::phtml( '<strong>Depende sobretudo do valor que vais investir de cada vez.</strong> Com valores pequenos, a comissão fixa pesa muito mais do que parece:' )
+			. self::bullets_html(
+				array(
+					'1 € de comissão numa compra de 25 € são 4% do valor.',
+					'1 € de comissão numa compra de 200 € são 0,5%.',
+				)
+			)
+			. self::phtml( 'É por isso que quem começa com pouco costuma olhar primeiro para o custo por ordem, para o mínimo e para as frações, que permitem comprar parte de uma ação ou de um ETF. O guia <a href="/pt/learn/investir-com-pouco-dinheiro/">investir com pouco dinheiro</a> desenvolve este ponto.' )
+			. self::heading( 'Perguntas frequentes' )
+			. self::h3( 'Quanto dinheiro é preciso para abrir conta?' )
+			. self::paragraph( 'Muitas corretoras aceitam começar com muito pouco. O mínimo de cada uma está no respetivo cartão, quando o conseguimos confirmar.' )
+			. self::h3( 'Posso perder dinheiro?' )
+			. self::paragraph( 'Sim. O valor das ações e dos ETF sobe e desce, e podes vender por menos do que pagaste. A corretora só guarda e executa: não protege contra as descidas do mercado.' )
+			. self::pt_faq_insolvency()
+			. self::phtml( 'Continuar a ler: <a href="/pt/learn/como-abrir-uma-conta-de-investimento/">como abrir uma conta de investimento</a> · <a href="/pt/melhores-corretoras-em-portugal/">comparação de todas as corretoras</a>' );
+	}
+
+	/**
+	 * ETFs: the three costs, with a worked example.
+	 */
+	private static function pt_choose_etfs(): string {
+		return self::heading( 'Qual é a melhor corretora para ETF?' )
+			. self::phtml( '<strong>Para quem reforça todos os meses, costuma ser a que cobra menos por cada compra.</strong> Há três custos que vale a pena comparar:' )
+			. self::bullets_html(
+				array(
+					'<strong>Comissão por ordem:</strong> paga-se em cada compra. Com 1 € por ordem e 100 € por mês, são 12 € por ano, ou 1% do que investiste.',
+					'<strong>Plano automático:</strong> algumas corretoras não cobram a execução dentro de um plano mensal.',
+					'<strong>Câmbio:</strong> aplica-se quando o ETF é negociado noutra moeda. Comprar na versão em euros, quando existe, evita-o.',
+				)
+			)
+			. self::phtml( 'A comissão de gestão do próprio ETF é outra coisa: é cobrada pelo fundo, e é igual em todas as corretoras. O guia sobre <a href="/pt/learn/fundos-indexados-e-etfs-explicados/">fundos indexados e ETF</a> explica-a.' )
+			. self::heading( 'Perguntas frequentes' )
+			. self::h3( 'Os ETF pagam imposto em Portugal?' )
+			. self::phtml( 'Em regra, o ganho de uma venda paga 28%, com uma redução para quem os teve mais de dois anos. A venda declara-se mesmo com prejuízo. Vê <a href="/pt/learn/declarar-acoes-e-etf-no-irs/">como declarar ações e ETF no IRS</a>, com exemplos.' )
+			. self::pt_faq_insolvency()
+			. self::pt_faq_tax_account();
+	}
+
+	/**
+	 * Stocks: commission and currency conversion, with a worked example.
+	 */
+	private static function pt_choose_stocks(): string {
+		return self::heading( 'Qual é a melhor corretora para comprar ações?' )
+			. self::phtml( '<strong>Depende das bolsas onde estão as ações que procuras, e da moeda em que são negociadas.</strong> Uma corretora sem comissão pode sair mais cara do que outra com comissão, por causa do câmbio.' )
+			. self::phtml( 'Exemplo ilustrativo: compras 500 € de uma ação em dólares e vendes mais tarde pelo mesmo valor. Com um câmbio de 0,5% em cada operação, pagas cerca de 5 € no total, mesmo sem comissão. Uma ação negociada em euros não teria esse custo.' )
+			. self::heading( 'Perguntas frequentes' )
+			. self::h3( 'É preciso uma corretora para comprar ações em Portugal?' )
+			. self::paragraph( 'É preciso um intermediário financeiro autorizado, que pode ser uma corretora ou um banco. Não se compra diretamente na bolsa.' )
+			. self::h3( 'As ações pagam imposto?' )
+			. self::phtml( 'Em regra, o ganho de uma venda paga 28%, com uma redução para quem teve as ações mais de dois anos. A venda declara-se mesmo com prejuízo. Vê <a href="/pt/learn/declarar-acoes-e-etf-no-irs/">como declarar ações e ETF no IRS</a>, com exemplos.' )
+			. self::pt_faq_insolvency()
+			. self::pt_faq_tax_account();
+	}
+
+	/**
+	 * Shared question: what if the broker fails.
+	 */
+	private static function pt_faq_insolvency(): string {
+		return self::h3( 'O que acontece se a corretora falir?' )
+			. self::paragraph( 'Os teus títulos devem estar separados do património da corretora. Se faltar alguma coisa, há um sistema de indemnização aos investidores. O português cobre até 25 000 € por investidor. Numa corretora estrangeira aplica-se, em regra, o do país de origem, com limites próprios. Nenhum cobre perdas por o mercado descer.' );
+	}
+
+	/**
+	 * Shared question: accounts abroad on the tax return.
+	 */
+	private static function pt_faq_tax_account(): string {
+		return self::h3( 'Tenho de declarar a conta no IRS?' )
+			. self::phtml( 'Se a conta estiver no estrangeiro, sim: identifica-se no quadro 11 do anexo J, mesmo que não tenhas vendido nada. O guia <a href="/pt/learn/declarar-acoes-e-etf-no-irs/">declarar ações e ETF no IRS</a> mostra como. Isto é educação, não é aconselhamento fiscal.' );
 	}
 
 	/* -------------------------------------------------------------------------

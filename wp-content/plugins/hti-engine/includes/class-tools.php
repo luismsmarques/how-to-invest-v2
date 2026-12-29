@@ -172,6 +172,15 @@ class Tools {
 		}
 		$out .= '</div>';
 
+		// One line towards the broker comparison: the hub itself names no platform.
+		if ( get_page_by_path( 'best-brokers-in-portugal', OBJECT, 'page' ) instanceof \WP_Post ) {
+			$out .= '<p class="hti-tools-hub__also">'
+				. esc_html( 'pt' === $lang ? 'Já sabes o que procuras e falta escolher onde? Vê a ' : 'Know what you are after and still choosing where? See the ' )
+				. '<a href="' . esc_url( Links::page_url( 'best-brokers-in-portugal' ) ) . '">'
+				. esc_html( 'pt' === $lang ? 'comparação de corretoras em Portugal' : 'comparison of brokers in Portugal' )
+				. '</a>.</p>';
+		}
+
 		// About + the disclaimer. Emitted here rather than seeded as a block,
 		// so no edit in the editor can leave the hub without one.
 		$out .= '<div class="hti-tools-hub__prose">'

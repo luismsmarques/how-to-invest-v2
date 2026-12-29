@@ -211,6 +211,35 @@ check( array() === $stray, 'no entry ships a value in a protected deal field (' 
 check( Broker_Seeder::sync_hash( array( 'a' => 1 ) ) === Broker_Seeder::sync_hash( array( 'a' => 1 ) ), 'sync_hash is deterministic' );
 check( Broker_Seeder::sync_hash( array( 'a' => 1 ) ) !== Broker_Seeder::sync_hash( array( 'a' => 2 ) ), 'sync_hash changes with the content' );
 
+echo "\nPortuguese how-to-choose sections\n";
+$pages = array();
+foreach ( Broker_Seeder::pages() as $p ) {
+	$pages[ (string) $p['slug'] ] = $p;
+}
+$choose = array(
+	'best-brokers-in-portugal'            => 'Qual é a melhor corretora em Portugal?',
+	'best-brokers-for-beginners-portugal' => 'Qual é a melhor corretora para começar a investir?',
+	'best-etf-brokers-portugal'           => 'Qual é a melhor corretora para ETF?',
+	'best-stock-brokers-portugal'         => 'Qual é a melhor corretora para comprar ações?',
+);
+foreach ( $choose as $slug => $question ) {
+	$pt    = $pages[ $slug ]['pt'];
+	$body  = (string) $pt['content'];
+	$split = strpos( $body, '[hti_brokers' );
+	check( false !== $split && strpos( $body, $question ) > $split, "{$slug}: answers its question, after the comparison" );
+	$after = strtolower( substr( $body, (int) $split ) );
+	$named = array();
+	foreach ( $brokers as $b ) {
+		if ( str_contains( $after, strtolower( (string) $b['title'] ) ) ) {
+			$named[] = $b['title'];
+		}
+	}
+	check( array() === $named, "{$slug}: the added text names no platform (" . implode( ',', $named ) . ')' );
+	$title = str_replace( '%currentyear%', '2027', (string) $pt['seo']['title'] );
+	check( mb_strlen( $title ) <= 60, "{$slug}: PT title fits in 60 characters (" . mb_strlen( $title ) . ')' );
+	check( mb_strlen( (string) $pt['seo']['desc'] ) <= 160, "{$slug}: PT description fits (" . mb_strlen( (string) $pt['seo']['desc'] ) . ')' );
+}
+
 echo "\nGuides\n";
 $guides = Broker_Seeder::guides();
 check( count( $guides ) === count( $brokers ), 'one guide per broker (' . count( $guides ) . ')' );
