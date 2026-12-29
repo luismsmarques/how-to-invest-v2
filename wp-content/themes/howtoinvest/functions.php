@@ -294,6 +294,34 @@ function strip_glossary_inline_related( string $content ): string {
 add_filter( 'the_content', __NAMESPACE__ . '\\strip_glossary_inline_related', 8 );
 
 /**
+ * One line at the end of the Asset classes hub towards the broker comparison.
+ *
+ * Added at render time because that page is seeded once and then belongs to the
+ * editor, so a change to the seed would never reach the live copy. It names no
+ * platform and points only at the comparison page.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function append_brokers_line_to_asset_classes( string $content ): string {
+	$hub = page_id( 'asset-classes' );
+	if ( is_admin() || $hub <= 0 || ! is_page( $hub ) || (int) get_the_ID() !== $hub ) {
+		return $content;
+	}
+	$url = brokers_comparison_url();
+	if ( '' === $url ) {
+		return $content;
+	}
+	$pt = 'pt' === current_lang();
+	return $content . '<p>'
+		. esc_html( $pt ? 'Já percebeste as classes e falta escolher onde investir? Vê a ' : 'Clear on the classes and still choosing where to invest? See the ' )
+		. '<a href="' . esc_url( $url ) . '">'
+		. esc_html( $pt ? 'comparação de corretoras em Portugal' : 'comparison of brokers in Portugal' )
+		. '</a>.</p>';
+}
+add_filter( 'the_content', __NAMESPACE__ . '\\append_brokers_line_to_asset_classes', 20 );
+
+/**
  * One-time: remove a stale Site-Editor customization of the "Home" template.
  *
  * A saved DB version of the Home template was overriding the theme's home.html,
@@ -926,6 +954,10 @@ function render_drawer(): string {
 	$cmp = deposits_comparator_url();
 	if ( '' !== $cmp ) {
 		$explore[] = array( $cmp, t( 'nav_deposits' ), 'compare', 'coral' );
+	}
+	$brk = brokers_comparison_url();
+	if ( '' !== $brk ) {
+		$explore[] = array( $brk, t( 'nav_brokers' ), 'compare', 'purple' );
 	}
 
 	// Secondary "More" links: [url, label, icon key].
@@ -3960,6 +3992,12 @@ function default_menu( string $location, string $extra ): string {
 		if ( '' !== deposits_comparator_url() ) {
 			array_splice( $items, 4, 0, array( array( deposits_comparator_url(), t( 'nav_deposits' ) ) ) );
 		}
+		// The broker comparison, in both languages. append_brokers_menu_item()
+		// only runs for an editor-managed menu, so without this the section had
+		// no entry at all on a site using this fallback — production included.
+		if ( '' !== brokers_comparison_url() ) {
+			array_splice( $items, 4, 0, array( array( brokers_comparison_url(), t( 'nav_brokers' ) ) ) );
+		}
 	}
 
 	$list = '';
@@ -3991,6 +4029,24 @@ function deposits_comparator_url(): string {
 		return '';
 	}
 	return page_url( 'term-deposit-comparison-portugal' );
+}
+
+/**
+ * URL of the broker comparison in the current language, or '' where it must not
+ * appear: while the page has not been seeded, and on every page of the games,
+ * which carry no broker surface at all (CLAUDE.md, invariant 9) — the header
+ * included.
+ *
+ * @return string Localized URL, or empty string.
+ */
+function brokers_comparison_url(): string {
+	if ( class_exists( '\\HTI\\Games\\Frontend' ) && \HTI\Games\Frontend::is_game_page() ) {
+		return '';
+	}
+	if ( page_id( 'best-brokers-in-portugal' ) <= 0 ) {
+		return '';
+	}
+	return page_url( 'best-brokers-in-portugal' );
 }
 
 /**
@@ -4034,10 +4090,10 @@ function append_brokers_menu_item( string $items, $args ): string {
 	if ( 'primary' !== $location ) {
 		return $items;
 	}
-	if ( ! ( get_page_by_path( 'best-brokers-in-portugal', OBJECT, 'page' ) instanceof \WP_Post ) ) {
+	$url = brokers_comparison_url();
+	if ( '' === $url ) {
 		return $items;
 	}
-	$url = page_url( 'best-brokers-in-portugal' );
 	if ( false !== strpos( $items, 'best-brokers-in-portugal' ) || false !== strpos( $items, 'melhores-corretoras-em-portugal' ) ) {
 		return $items;
 	}
