@@ -52,7 +52,7 @@ Someone bought asset A for €1,000. Four months later they swapped it for asset
 - The swap pays nothing.
 - The final sale is measured from the original €1,000. The gain is €500 and the tax is €140.
 
-Both examples are illustrative, assume no other sales that year, and the second ignores fees.
+Both examples are illustrative, assume the other side is resident in the EU and no other sales that year, and the second ignores fees.
 
 ### Does a swap restart the 365 days?
 This is the least settled point. In a reply published in 2025, the tax authority accepted that someone who had held for over 365 days, swapped into a stablecoin (a token designed to track a currency) and sold it for euros the next day kept the exemption. At least one law firm reads the law differently: for them, the swap starts a new count. The reply only binds the case of the person who asked, so with swaps in your history it is worth asking in writing.
@@ -155,7 +155,7 @@ Uma pessoa comprou a moeda A por 1000 €. Quatro meses depois trocou-a pela moe
 - A troca não paga nada.
 - Na venda final, as contas fazem-se a partir dos 1000 € iniciais. O ganho é de 500 € e o imposto é de 140 €.
 
-Os dois exemplos são ilustrativos e supõem que não houve outras vendas nesse ano. O segundo não conta com comissões.
+Os dois exemplos são ilustrativos e supõem que a outra parte reside na UE e que não houve outras vendas nesse ano. O segundo não conta com comissões.
 
 ### Uma troca põe os 365 dias a zero?
 É o ponto menos claro. Numa resposta de 2025, as Finanças aceitaram que alguém que tinha a moeda há mais de 365 dias, a trocou por uma stablecoin (uma moeda digital feita para acompanhar o valor de uma moeda oficial) e a vendeu por euros no dia seguinte mantinha a isenção. Pelo menos um escritório de advogados lê a lei de outra maneira: para eles, a troca começa uma contagem nova. E a resposta só obriga no caso de quem perguntou, por isso, se tiveste trocas pelo caminho, vale a pena perguntar por escrito.
