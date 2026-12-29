@@ -13,7 +13,7 @@ seo_title_en: "Declare Shares and ETFs in Portugal: IRS Guide 2027"
 seo_title_pt: "Declarar Ações e ETF no IRS 2027: Anexo G ou J?"
 glossary: capital-gain, dividend
 prev: taxes-on-investments-in-portugal
-next: staying-calm-when-markets-fall
+next: how-to-declare-crypto-in-portugal
 ---
 <!-- EN -->
 > If you live in Portugal and sold shares or ETFs in 2026, the sale goes on your IRS return between 1 April and 30 June 2027, even if you lost money. You need dates, amounts and costs, the right form (Anexo G or Anexo J), and a few minutes per sale. Rules verified in December 2026; this is education, never tax advice.
@@ -79,7 +79,7 @@ Same gain, different tax. The example is illustrative and assumes no other sales
 ## When does the 28% not apply?
 These are the two most common situations.
 
-**You choose to add it to your other income (englobamento).** The gain is then taxed at your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089, gain included. The choice covers all the income in that category, not one sale.
+**You choose to add it to your other income (englobamento).** The gain is then taxed at your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089 for someone filing alone, gain included. The choice covers all the income in that category, not one sale.
 
 **You have no choice.** If you held for less than 365 days, sold at a net gain and your taxable income, gain included, reaches the top bracket (€86,634 for 2026 income), those gains must be added to your income and pay the normal IRS rates. The 48% applies only to the part above €86,634, and an additional solidarity rate applies above €80,000.
 
@@ -94,7 +94,7 @@ Declare it as well. Losses reduce the gains of the same year. If the year still 
 - Use the simulation button on the Portal das Finanças to compare with and without englobamento.
 - If you moved country during the year, received shares from an employer or have many trades, an accountant can save you money and worry.
 
-For the wider picture, see [learn:taxes-on-investments-in-portugal|how investments are taxed in Portugal].
+For the wider picture, see [learn:taxes-on-investments-in-portugal|how investments are taxed in Portugal]. Crypto follows other rules: see [learn:how-to-declare-crypto-in-portugal|how to declare crypto].
 
 ### Sources
 Portuguese Personal Income Tax Code (CIRS), articles 18, 22, 23, 43, 51, 55, 68, 68-A and 72; Law 31/2024 of 28 June; official instructions for Anexo G and Anexo J (Autoridade Tributária); practical guide to securities gains (Ordem dos Contabilistas Certificados, 2025).
@@ -182,7 +182,7 @@ O ganho é o mesmo e o imposto não. O exemplo é ilustrativo e supõe que não 
 ## Quando é que os 28% não se aplicam?
 Estas são as duas situações mais comuns.
 
-**Quando escolhes o englobamento.** O ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 €, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda.
+**Quando escolhes o englobamento.** O ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 € para quem entrega sozinho, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda.
 
 **Quando não podes escolher.** Se tiveste o título menos de 365 dias, vendeste com ganho e o teu rendimento coletável, já com o ganho, chega ao último escalão (86 634 € nos rendimentos de 2026), esses ganhos são englobados obrigatoriamente e pagam as taxas normais do IRS. Os 48% aplicam-se só à parte acima dos 86 634 €, e há uma taxa adicional de solidariedade acima dos 80 000 €.
 
@@ -197,7 +197,7 @@ Declara também. As perdas descontam nos ganhos do mesmo ano. Se o ano acabar me
 - Usa a simulação do Portal das Finanças para comparar com e sem englobamento.
 - Se mudaste de país durante o ano, recebeste ações da empresa onde trabalhas ou tens muitas operações, um contabilista pode poupar-te dinheiro e dores de cabeça.
 
-Para perceberes o quadro geral, lê [learn:taxes-on-investments-in-portugal|como são tributados os investimentos em Portugal].
+Para perceberes o quadro geral, lê [learn:taxes-on-investments-in-portugal|como são tributados os investimentos em Portugal]. As criptomoedas têm outras regras: vê [learn:how-to-declare-crypto-in-portugal|como declarar criptomoedas no IRS].
 
 ### Fontes
 Código do IRS, artigos 18.º, 22.º, 23.º, 43.º, 51.º, 55.º, 68.º, 68.º-A e 72.º; Lei n.º 31/2024, de 28 de junho; instruções oficiais dos anexos G e J (Autoridade Tributária); guia prático de mais-valias mobiliárias (Ordem dos Contabilistas Certificados, 2025).
