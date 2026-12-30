@@ -67,6 +67,7 @@ class Settings {
 			'disclaimer'           => '',
 			'guard_advice'         => 1,
 			'guard_tickers'        => 1,
+			'guard_brokers'        => 1,
 		);
 	}
 
@@ -290,6 +291,7 @@ class Settings {
 			'disclaimer'           => isset( $input['disclaimer'] ) ? sanitize_textarea_field( $input['disclaimer'] ) : '',
 			'guard_advice'         => empty( $input['guard_advice'] ) ? 0 : 1,
 			'guard_tickers'        => empty( $input['guard_tickers'] ) ? 0 : 1,
+			'guard_brokers'        => empty( $input['guard_brokers'] ) ? 0 : 1,
 		);
 	}
 
@@ -425,7 +427,8 @@ class Settings {
 						<th scope="row"><?php echo esc_html__( 'Safety guards', 'hti-rss-ai' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[guard_advice]" value="1" <?php checked( (int) $s['guard_advice'], 1 ); ?> /> <?php echo esc_html__( 'Reject articles that read like investment advice', 'hti-rss-ai' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[guard_tickers]" value="1" <?php checked( (int) $s['guard_tickers'], 1 ); ?> /> <?php echo esc_html__( 'Reject articles that name stock ticker symbols', 'hti-rss-ai' ); ?></label>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[guard_tickers]" value="1" <?php checked( (int) $s['guard_tickers'], 1 ); ?> /> <?php echo esc_html__( 'Reject articles that name stock ticker symbols', 'hti-rss-ai' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[guard_brokers]" value="1" <?php checked( (int) $s['guard_brokers'], 1 ); ?> /> <?php echo esc_html__( 'Keep broker names out of the article text (sources only) and warn at review', 'hti-rss-ai' ); ?></label>
 							<p class="description"><?php echo esc_html__( 'Finance-specific. Turn off on a general-news site.', 'hti-rss-ai' ); ?></p>
 						</td>
 					</tr>

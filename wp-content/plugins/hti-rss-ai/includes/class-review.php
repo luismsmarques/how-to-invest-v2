@@ -54,6 +54,16 @@ class Review {
 		$generated = (string) get_post_meta( $post->ID, 'rssai_generated_at', true );
 		$meta_desc = (string) get_post_meta( $post->ID, '_rssai_meta_description', true );
 
+		$brokers = (int) Settings::get( 'guard_brokers', 1 )
+			? Validator::named_brokers( $post->post_title, $post->post_excerpt, $post->post_content )
+			: array();
+		if ( $brokers ) {
+			echo '<p style="margin:0 0 12px;padding:8px 10px;border-left:4px solid #dba617;background:#fcf9e8;font-size:12px"><strong>'
+				/* translators: %s: comma-separated broker names. */
+				. esc_html( sprintf( __( 'The text names a broker: %s.', 'hti-rss-ai' ), implode( ', ', $brokers ) ) ) . '</strong> '
+				. esc_html__( 'Keep the name in the sources list only, unless the broker itself is the news.', 'hti-rss-ai' ) . '</p>';
+		}
+
 		if ( $group_id ) {
 			echo '<p style="margin:0 0 6px"><strong>' . esc_html__( 'AI-generated draft', 'hti-rss-ai' ) . '</strong></p>';
 			echo '<p style="margin:0 0 10px;color:#646970;font-size:12px">';

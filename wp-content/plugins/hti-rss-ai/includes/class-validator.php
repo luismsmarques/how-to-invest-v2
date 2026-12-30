@@ -20,6 +20,15 @@ defined( 'ABSPATH' ) || exit;
 class Validator {
 
 	/**
+	 * Brokers whose name stays out of news copy (it may appear in the sources
+	 * list). Naming them belongs to the labelled broker section of the site.
+	 */
+	public const BROKERS = array(
+		'XTB', 'eToro', 'DEGIRO', 'Trading 212', 'Trade Republic', 'Interactive Brokers',
+		'Freedom24', 'Lightyear', 'Scalable Capital',
+	);
+
+	/**
 	 * Validate (and lightly normalise) the parsed article.
 	 *
 	 * `$data` is taken by reference so the meta description can be clamped in
@@ -85,6 +94,30 @@ class Validator {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Brokers named in an article's own copy. The closing sources section is left
+	 * out on purpose: that is where the name belongs.
+	 *
+	 * Only ever a warning for the reviewer, never a rejection: a broker can be the
+	 * news itself, and generation has no fallback.
+	 *
+	 * @param string $title   Headline.
+	 * @param string $excerpt Dek / excerpt.
+	 * @param string $html    Post content.
+	 * @return array<int,string>
+	 */
+	public static function named_brokers( string $title, string $excerpt, string $html ): array {
+		$body  = (string) preg_split( '~<h[23][^>]*>\s*(?:Fontes|Sources)~iu', $html )[0];
+		$text  = wp_strip_all_tags( $title . ' ' . $excerpt . ' ' . $body );
+		$found = array();
+		foreach ( self::BROKERS as $name ) {
+			if ( preg_match( '~(?<![\p{L}\p{N}])' . preg_quote( $name, '~' ) . '(?![\p{L}\p{N}])~u', $text ) ) {
+				$found[] = $name;
+			}
+		}
+		return $found;
 	}
 
 	/**

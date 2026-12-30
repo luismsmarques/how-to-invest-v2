@@ -75,4 +75,16 @@ $rewrite                = $valid;
 $rewrite['body_blocks'] = array( array( 'type' => 'paragraph', 'text' => 'Policymakers lifted borrowing costs to cool prices, a modest move that markets had largely expected.' ) );
 rssai_ok( true === Validator::validate( $rewrite, 'en', $src ), 'original rewrite (not a copy) passes' );
 
+/* ---------------------------------------------------------- named_brokers() */
+
+$src_block = '<!-- wp:heading --><h2 class="wp-block-heading">Fontes</h2><!-- /wp:heading --><ul><li>Análise Semanal - XTB.com</li></ul>';
+rssai_ok( array( 'XTB' ) === Validator::named_brokers( 'T', '', '<p>Segundo o canal XTB Portugal, subiu.</p>' . $src_block ), 'a broker named in the body is reported' );
+rssai_ok( array() === Validator::named_brokers( 'T', '', '<p>Segundo o canal de uma corretora, subiu.</p>' . $src_block ), 'a broker named only in the sources is fine' );
+rssai_ok( array( 'eToro' ) === Validator::named_brokers( 'eToro has an outage', '', '<p>Text.</p>' ), 'the headline counts too' );
+rssai_ok( array( 'XTB' ) === Validator::named_brokers( 'T', 'Uma análise da XTB.', '<p>Texto.</p>' ), 'and so does the excerpt' );
+rssai_ok( array() === Validator::named_brokers( 'T', '', '<p>A lightyear is a distance; XTBO is not a broker.</p>' ), 'ordinary words and longer names do not match' );
+$names_one                = $valid;
+$names_one['body_blocks'] = array( array( 'type' => 'paragraph', 'text' => 'The XTB platform was down for two hours.' ) );
+rssai_ok( true === Validator::validate( $names_one, 'en' ), 'naming a broker warns the reviewer but never rejects the article' );
+
 rssai_done( 'validator' );
