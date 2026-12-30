@@ -26,7 +26,7 @@ What triggers this part of the return is a sale. If you only bought and held, th
 Two things catch people out:
 
 - **An account outside Portugal is reported even without sales.** Anexo J has a section, Quadro 11, just to identify accounts held with institutions abroad.
-- **[glossary:dividend|Dividends] follow their own path.** Foreign ones go in Quadro 8A of Anexo J, not alongside your sales.
+- **[glossary:dividend|Dividends] follow their own path.** Foreign ones go in Quadro 8A of Anexo J, not alongside your sales: see [learn:how-to-declare-dividends-and-interest-in-portugal|how to declare dividends and interest].
 
 ## What should you gather first?
 For each sale, have these ready:
@@ -129,7 +129,7 @@ O que conta para esta parte do IRS é a venda. Se só compraste e mantiveste, ai
 Há duas coisas que apanham muita gente desprevenida:
 
 - **Uma conta fora de Portugal indica-se mesmo sem vendas.** O anexo J tem um quadro, o 11, só para identificar contas em instituições no estrangeiro.
-- **Os [glossary:dividend|dividendos] têm um caminho próprio.** Os estrangeiros vão para o quadro 8A do anexo J, e não para junto das vendas.
+- **Os [glossary:dividend|dividendos] têm um caminho próprio.** Os estrangeiros vão para o quadro 8A do anexo J, e não para junto das vendas: vê [learn:how-to-declare-dividends-and-interest-in-portugal|como declarar dividendos e juros no IRS].
 
 ## O que deves juntar primeiro?
 Para cada venda, tem à mão:

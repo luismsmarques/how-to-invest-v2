@@ -5,7 +5,7 @@ Description: Child block theme (FSE) for HowToInvest — an educational investin
 Author: HowToInvest
 Author URI: https://howtoinvest.pro/
 Template: twentytwentyfive
-Version: 0.8.65
+Version: 0.8.66
 Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 8.3
@@ -1326,6 +1326,13 @@ html.hti-quiz-active body { padding-bottom: 0; }
 	font-size: 20px;
 	letter-spacing: 0;
 	margin: 28px 0 6px;
+}
+.hti-page .wp-block-post-content > h3 {
+	font-family: var( --wp--preset--font-family--body );
+	font-weight: 600;
+	font-size: 18px;
+	letter-spacing: 0;
+	margin: 24px 0 6px;
 }
 .hti-page .wp-block-post-content { color: var( --wp--preset--color--body-alt ); }
 

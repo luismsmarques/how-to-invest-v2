@@ -22,6 +22,8 @@ When a company earns a profit, its board can decide to distribute part of it as 
 ## Why do some investors focus on dividends?
 For some, regular dividend payments resemble a stream of income, which is why dividends are sometimes linked to [glossary:yield|yield]. A profile focused on steady cash returns might lean this way, while others prefer companies that reinvest profits for growth. Both approaches carry risk.
 
+If you live in Portugal, see [learn:how-to-declare-dividends-and-interest-in-portugal|how to declare dividends on your tax return].
+
 ## Key takeaways
 - A dividend is a share of company profit paid to shareholders, often in cash.
 - Dividends are decided by the company and are never guaranteed.
@@ -37,6 +39,8 @@ Quando uma empresa obtém lucro, a sua administração pode decidir distribuir p
 
 ## Porque é que alguns investidores se focam em dividendos?
 Para alguns, os pagamentos regulares assemelham-se a um fluxo de rendimento. Um perfil focado em retornos estáveis em dinheiro pode inclinar-se neste sentido, enquanto outros preferem empresas que reinvestem os lucros para crescer. Ambas as abordagens envolvem risco.
+
+Para a parte dos impostos, vê [learn:how-to-declare-dividends-and-interest-in-portugal|como declarar dividendos no IRS].
 
 Para veres o conceito em contexto, lê o capítulo [learn:a-closer-look-at-global-equities|As ações globais mais de perto].
 
