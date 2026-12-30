@@ -79,7 +79,7 @@ Same gain, different tax. The example is illustrative and assumes no other sales
 ## When does the 28% not apply?
 These are the two most common situations.
 
-**You choose to add it to your other income (englobamento).** The gain is then taxed at your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089 for someone filing alone, gain included. The choice covers all the income in that category, not one sale.
+**You choose to add it to your other income (englobamento).** The gain is then taxed at your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089 for someone filing alone, gain included. The choice covers all the income in that category, not one sale. See [learn:englobamento-in-portugal|when englobamento pays off].
 
 **You have no choice.** If you held for less than 365 days, sold at a net gain and your taxable income, gain included, reaches the top bracket (€86,634 for 2026 income), those gains must be added to your income and pay the normal IRS rates. The 48% applies only to the part above €86,634, and an additional solidarity rate applies above €80,000.
 
@@ -182,7 +182,7 @@ O ganho é o mesmo e o imposto não. O exemplo é ilustrativo e supõe que não 
 ## Quando é que os 28% não se aplicam?
 Estas são as duas situações mais comuns.
 
-**Quando escolhes o englobamento.** O ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 € para quem entrega sozinho, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda.
+**Quando escolhes o englobamento.** O ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 € para quem entrega sozinho, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda. Vê [learn:englobamento-in-portugal|quando compensa o englobamento].
 
 **Quando não podes escolher.** Se tiveste o título menos de 365 dias, vendeste com ganho e o teu rendimento coletável, já com o ganho, chega ao último escalão (86 634 € nos rendimentos de 2026), esses ganhos são englobados obrigatoriamente e pagam as taxas normais do IRS. Os 48% aplicam-se só à parte acima dos 86 634 €, e há uma taxa adicional de solidariedade acima dos 80 000 €.
 

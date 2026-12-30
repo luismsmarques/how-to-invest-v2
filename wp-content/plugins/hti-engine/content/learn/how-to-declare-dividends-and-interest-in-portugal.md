@@ -13,7 +13,7 @@ seo_title_en: "Declare Dividends in Portugal: IRS Guide 2027"
 seo_title_pt: "Dividendos no IRS 2027: Como Declarar e Quanto Pagas"
 glossary: dividend, interest-rate
 prev: how-to-declare-crypto-in-portugal
-next: staying-calm-when-markets-fall
+next: englobamento-in-portugal
 ---
 <!-- EN -->
 > Dividends and interest paid in Portugal usually arrive with 28% tax already taken, and there is nothing to declare. The ones you receive through a bank or platform abroad go on Anexo J, even if tax was taken in the other country. The return for 2026 is filed between 1 April and 30 June 2027. Rules verified in December 2026; this is education, never tax advice.
@@ -89,7 +89,7 @@ When the platform does not identify the owner of the shares, 35% may be withheld
 - Check the pre-filled values, because income from abroad may be missing.
 - If you also sold investments, that is a separate part of the return: see [learn:how-to-declare-stocks-and-etfs-in-portugal|how to declare shares and ETFs] and [learn:how-to-declare-crypto-in-portugal|how to declare crypto].
 
-For the wider picture, see [learn:taxes-on-investments-in-portugal|how investments are taxed in Portugal].
+To compare the two options with your own salary in mind, see [learn:englobamento-in-portugal|when englobamento pays off]. For the wider picture, see [learn:taxes-on-investments-in-portugal|how investments are taxed in Portugal].
 
 ### Sources
 Portuguese Personal Income Tax Code (CIRS), articles 5, 22, 40-A, 68, 71, 72 and 81; Decree-Law 212/2026 of 4 November; official instructions for Anexo E and Anexo J and written answer 26057 (Autoridade Tributária); practical guide to securities gains and capital income and an article on dividends (Ordem dos Contabilistas Certificados, 2025).
@@ -188,7 +188,7 @@ Quando a plataforma não identifica o dono das ações, o desconto pode ser de 3
 - Confirma os valores pré-preenchidos, porque os rendimentos do estrangeiro podem não aparecer.
 - Se também vendeste investimentos, isso declara-se à parte: vê [learn:how-to-declare-stocks-and-etfs-in-portugal|como declarar ações e ETF no IRS] e [learn:how-to-declare-crypto-in-portugal|como declarar criptomoedas no IRS].
 
-Para perceberes o quadro geral, lê [learn:taxes-on-investments-in-portugal|como são tributados os investimentos em Portugal].
+Para comparares as duas opções a partir do teu salário, vê [learn:englobamento-in-portugal|quando compensa o englobamento]. Para perceberes o quadro geral, lê [learn:taxes-on-investments-in-portugal|como são tributados os investimentos em Portugal].
 
 ### Fontes
 Código do IRS, artigos 5.º, 22.º, 40.º-A, 68.º, 71.º, 72.º e 81.º; Decreto-Lei n.º 212/2026, de 4 de novembro; instruções oficiais dos anexos E e J e informação vinculativa n.º 26057 (Autoridade Tributária); guia prático de mais-valias mobiliárias e rendimentos de capitais e artigo sobre dividendos (Ordem dos Contabilistas Certificados, 2025).
