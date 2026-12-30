@@ -117,4 +117,13 @@ foreach ( array( 'en', 'pt' ) as $lang ) {
 	rssai_ok( true === Validator::validate( $data, $lang ), "an article with the closing section passes the validator ($lang)" );
 }
 
+/* ------------------------------------------------- brokers stay in sources */
+
+foreach ( array( 'en', 'pt' ) as $l ) {
+	foreach ( array( Prompt::system( $l ), Prompt::item_system( $l, 'news' ), Prompt::youtube_system( $l, 'news' ), Prompt::summary_system( $l ) ) as $p ) {
+		rssai_ok( false !== strpos( $p, '- BROKERS: never name a broker' ), 'every prompt keeps broker names out of the copy' );
+	}
+}
+rssai_ok( false !== strpos( Prompt::youtube_system( 'pt', 'news' ), 'unless the BROKERS rule' ), 'the video prompt no longer asks for a broker channel by name' );
+
 rssai_done( 'brief' );
