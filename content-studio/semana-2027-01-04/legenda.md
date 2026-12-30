@@ -1,4 +1,4 @@
-# A semana em 5 imagens, edição 1 (por aprovar)
+# A semana em 5 imagens, edição 1 (aprovada e agendada)
 Facebook PT, segunda 4 jan 2027, 19:00
 
 A bolsa de Lisboa subiu 3,7% na semana do Natal e chegou ao valor mais alto desde junho de 2008. Mesmo assim, o índice PSI está cerca de um terço abaixo do recorde, que é de março de 2000.
