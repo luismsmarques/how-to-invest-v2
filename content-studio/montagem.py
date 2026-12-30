@@ -19,6 +19,7 @@ out.mkdir(exist_ok=True)
 clips = {}
 def clip(name):
     if name not in clips:
+        clips.clear()                      # one clip in memory at a time
         if name.endswith(".png"):
             clips[name] = ([cv2.imread(str(media / name))], 1)
         else:
