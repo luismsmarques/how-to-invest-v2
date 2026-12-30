@@ -13,7 +13,7 @@ seo_title_en: "Certificados de Aforro: How Portugal's Savings Work"
 seo_title_pt: "Certificados de Aforro: Como Funcionam (Guia Calmo)"
 glossary: cash, interest-rate, deposit-guarantee, inflation
 prev: index-funds-and-etfs-explained
-next: what-is-diversification
+next: how-to-buy-treasury-bonds-in-portugal
 ---
 <!-- EN -->
 > Certificados de Aforro are Portugal's state savings certificates: a loan from you to the State, with a variable interest rate, quarterly interest and loyalty bonuses the longer you stay. They belong to the cash side of a plan, not the growth side.
