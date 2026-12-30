@@ -1,4 +1,4 @@
-# Vídeo do englobamento (por aprovar)
+# Vídeo do englobamento (aprovado e agendado)
 Facebook PT, sexta 15 jan 2027, 19:00
 
 ## Voz
