@@ -21,7 +21,7 @@ next: how-to-declare-stocks-and-etfs-in-portugal
 Taxes are the part of investing people postpone understanding, yet the basic map is small. Knowing it early removes a whole layer of quiet anxiety — and helps you see why wrappers and holding periods matter.
 
 ## What is the baseline rate?
-When you sell an investment for more than it cost, the profit is a [glossary:capital-gain|capital gain]; [glossary:dividend|dividends] and interest are income along the way. By default, all of these are taxed at a special flat rate of 28% in Portugal. Portuguese banks and platforms usually withhold tax on dividends and interest at source; gains and foreign income are settled through your annual IRS return.
+When you sell an investment for more than it cost, the profit is a [glossary:capital-gain|capital gain]; [glossary:dividend|dividends] and interest are income along the way. By default, all of these are taxed at a special flat rate of 28% in Portugal. Portuguese banks and platforms usually withhold tax on dividends and interest at source; gains and foreign income are settled through your annual IRS return. The step by step is in [learn:how-to-declare-dividends-and-interest-in-portugal|how to declare dividends and interest].
 
 ## Does holding for longer change the rate?
 Yes. Since June 2024, part of the gain on listed securities and open-ended funds is left out of the calculation: 10% if held for more than 2 and less than 5 years, 20% from 5 to less than 8 years, and 30% from 8 years on. That takes the effective rate from 28% to 25.2%, 22.4% and 19.6%. The step-by-step version, with an example, is in [learn:how-to-declare-stocks-and-etfs-in-portugal|how to declare shares and ETFs].
@@ -62,7 +62,7 @@ Three calm habits: keep simple records of what you bought and for how much; expe
 Os impostos são a parte do investimento que as pessoas adiam perceber, mas o mapa básico é pequeno. Conhecê-lo cedo remove uma camada inteira de ansiedade silenciosa — e ajuda a ver porque é que os invólucros e os prazos de detenção importam.
 
 ## Qual é a taxa de base?
-Quando vendes um investimento por mais do que custou, o lucro é uma [glossary:capital-gain|mais-valia]; os [glossary:dividend|dividendos] e os juros são rendimento pelo caminho. Por defeito, tudo isto paga em Portugal uma taxa especial de 28%. Os bancos e plataformas portugueses costumam reter o imposto de dividendos e juros na fonte; as mais-valias e os rendimentos do estrangeiro acertam-se na declaração anual de IRS.
+Quando vendes um investimento por mais do que custou, o lucro é uma [glossary:capital-gain|mais-valia]; os [glossary:dividend|dividendos] e os juros são rendimento pelo caminho. Por defeito, tudo isto paga em Portugal uma taxa especial de 28%. Os bancos e plataformas portugueses costumam reter o imposto de dividendos e juros na fonte; as mais-valias e os rendimentos do estrangeiro acertam-se na declaração anual de IRS. O passo a passo está em [learn:how-to-declare-dividends-and-interest-in-portugal|como declarar dividendos e juros no IRS].
 
 ## Manter durante mais tempo muda a taxa?
 Muda. Desde junho de 2024, uma parte do ganho em títulos cotados e fundos abertos fica de fora das contas: 10% se os tiveste mais de 2 e menos de 5 anos, 20% de 5 a menos de 8 anos e 30% a partir dos 8 anos. A taxa efetiva passa de 28% para 25,2%, 22,4% e 19,6%. A versão passo a passo, com um exemplo, está em [learn:how-to-declare-stocks-and-etfs-in-portugal|como declarar ações e ETF no IRS].
