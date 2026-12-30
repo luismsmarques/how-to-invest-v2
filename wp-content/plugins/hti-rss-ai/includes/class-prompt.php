@@ -105,6 +105,9 @@ class Prompt {
 		if ( (int) Settings::get( 'guard_tickers', 1 ) ) {
 			$out[] = '- Do NOT name specific stock tickers or push specific products/funds.';
 		}
+		if ( (int) Settings::get( 'guard_brokers', 1 ) ) {
+			$out[] = '- BROKERS: never name a broker or trading platform (' . implode( ', ', Validator::BROKERS ) . ' or any other) in the headline, meta description, dek or body, including as the owner of a channel, report or analyst you cite. Say what it is instead ("a broker\'s channel", "uma análise de uma corretora"), so the reader still knows the source sells trading services. Its name belongs only in "sources". The one exception: the broker itself is the news (an outage, a sanction, its own results).';
+		}
 		return $out;
 	}
 
@@ -223,7 +226,7 @@ class Prompt {
 			"- Write in {$language}.",
 			'- Base the content ONLY on the transcript provided. Do not invent facts, numbers, quotes, dates or names that are not supported by the transcript.',
 			'- Original wording. Except for a clearly-marked short quote (quote type only), never copy the transcript verbatim — rewrite in your own words.',
-			'- Always attribute the source: name the channel and reference the video.',
+			'- Always attribute the source: reference the video and list it in "sources". Name the channel in the text too, unless the BROKERS rule below applies to it.',
 			'- Neutral and impartial.',
 		);
 		foreach ( self::guard_lines() as $g ) {
