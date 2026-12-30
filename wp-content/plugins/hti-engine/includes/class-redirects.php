@@ -96,6 +96,13 @@ class Redirects {
 			'comparador-de-depositos'                => '/pt/comparador-de-depositos-a-prazo/',
 			'pt/comparador-de-depositos'             => '/pt/comparador-de-depositos-a-prazo/',
 			'metodologia-do-comparador-de-depositos' => '/pt/metodologia-do-comparador-de-depositos/',
+
+			/*
+			 * News withdrawn by the owner (30 Dec 2026): it graded individual
+			 * shares, which sits too close to a recommendation. The post is a
+			 * draft; its indexed URL goes to the Portuguese news archive.
+			 */
+			'pt/financial-news/workolic-classifica-acoes-e-materias-primas-em-analise-para-a-xtb-portugal' => '/pt' . self::NEWS_ARCHIVE,
 		);
 
 		$map = array_merge( $map, self::tool_moves() );
