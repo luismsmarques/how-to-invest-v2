@@ -82,7 +82,7 @@ Rewards paid in crypto are, as a rule, not taxed when you receive them. The tax 
 There is a grey area. The tax authority treats mining and validating transactions as business income. In a 2026 reply, it treated rewards from depositing crypto in staking as investment income. An article from the accountants' professional body puts staking done directly on the network on the business side. Buying and selling as a regular occupation can also be business income. These are cases for an accountant.
 
 ## Can you choose something other than the 28%?
-Yes. You can add the gain to your other income (englobamento) and pay your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089 for someone filing alone, gain included. The choice covers all the income in that category, not one sale.
+Yes. You can add the gain to your other income (englobamento) and pay your normal IRS rates. It tends to help when your top rate is below 28%, which for 2026 income means taxable income up to €23,089 for someone filing alone, gain included. The choice covers all the income in that category, not one sale. See [learn:englobamento-in-portugal|when englobamento pays off].
 
 The rule that forces high earners to add short-term gains to their income covers securities, not these crypto-assets. And the reductions for holding shares and funds for 2, 5 or 8 years do not apply to crypto.
 
@@ -185,7 +185,7 @@ As recompensas pagas em cripto, em regra, não pagam imposto quando as recebes. 
 Há uma zona cinzenta. As Finanças tratam a mineração e a validação de transações como rendimento empresarial. Numa resposta de 2026, trataram as recompensas de depositar cripto em staking como rendimentos de capitais. Um artigo da Ordem dos Contabilistas põe do lado empresarial o staking feito diretamente na rede. Comprar e vender como ocupação regular também pode ser rendimento empresarial. São casos para um contabilista.
 
 ## Podes escolher outra coisa que não os 28%?
-Podes. Com o englobamento, o ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 € para quem entrega sozinho, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda.
+Podes. Com o englobamento, o ganho junta-se aos teus outros rendimentos e paga as taxas normais do IRS. Costuma compensar se a tua taxa mais alta ficar abaixo dos 28%, o que nos rendimentos de 2026 significa um rendimento coletável até 23 089 € para quem entrega sozinho, já com o ganho. A escolha vale para todos os rendimentos dessa categoria, e não só para uma venda. Vê [learn:englobamento-in-portugal|quando compensa o englobamento].
 
 A regra que obriga quem ganha mais a englobar os ganhos de curto prazo é para valores mobiliários, e não para estas criptomoedas. E as reduções de quem tem ações e fundos há mais de 2, 5 ou 8 anos não se aplicam a cripto.
 
