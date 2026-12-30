@@ -13,7 +13,7 @@ seo_title_en: "Crypto Tax in Portugal 2027: How to Declare It"
 seo_title_pt: "Declarar Criptomoedas no IRS 2027: Que Anexo Usar?"
 glossary: crypto, capital-gain
 prev: how-to-declare-stocks-and-etfs-in-portugal
-next: staying-calm-when-markets-fall
+next: how-to-declare-dividends-and-interest-in-portugal
 ---
 <!-- EN -->
 > If you live in Portugal and sold crypto for euros in 2026, the sale goes on your IRS return between 1 April and 30 June 2027. As a rule, a gain pays 28% if you held for less than 365 days and nothing from 365 days on, but both sales are declared. There is a condition, explained below. Rules verified in December 2026; this is education, never tax advice.
