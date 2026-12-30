@@ -29,7 +29,7 @@ Yes. Since June 2024, part of the gain on listed securities and open-ended funds
 Crypto follows another rule: in general, the gain stops being taxed from 365 days on, provided the buyer is in the EU, the EEA or a country with a tax agreement with Portugal. See [learn:how-to-declare-crypto-in-portugal|how to declare crypto].
 
 ## What is "englobamento", and when would you choose it?
-Instead of the flat 28%, you may opt to add investment income to your other income and pay your marginal IRS rates on everything — worthwhile mainly for lower incomes, where the marginal rate sits below 28%. Losses already reduce the gains of the same year without it; what englobamento adds is the option to carry a negative balance forward for five years. It is a yearly choice, made on the return.
+Instead of the flat 28%, you may opt to add investment income to your other income and pay your marginal IRS rates on everything — worthwhile mainly for lower incomes, where the marginal rate sits below 28%. Losses already reduce the gains of the same year without it; what englobamento adds is the option to carry a negative balance forward for five years. It is a yearly choice, made on the return. The sums, with three examples, are in [learn:englobamento-in-portugal|when englobamento pays off].
 
 ## When is englobamento not a choice?
 Since 2023, gains on assets held for less than 365 days are mandatorily added to your income when your taxable income, that gain included, reaches the top IRS bracket (€86,634 for 2026 income). The part above that amount is taxed at 48%. The quiet lesson inside the rule: the tax system itself rewards patience over quick flipping.
@@ -70,7 +70,7 @@ Muda. Desde junho de 2024, uma parte do ganho em títulos cotados e fundos abert
 As criptomoedas seguem outra regra: em geral, o ganho deixa de pagar imposto a partir dos 365 dias, desde que o comprador esteja na UE, no EEE ou num país com acordo fiscal com Portugal. Vê [learn:how-to-declare-crypto-in-portugal|como declarar criptomoedas no IRS].
 
 ## O que é o englobamento, e quando o escolherias?
-Em vez dos 28% fixos, podes optar por juntar os rendimentos de investimento aos restantes e pagar as tuas taxas marginais de IRS sobre tudo — vale a pena sobretudo em rendimentos mais baixos, onde a taxa marginal fica abaixo dos 28%. As perdas já descontam nos ganhos do mesmo ano sem englobamento; o que ele acrescenta é poderes usar um saldo negativo nos cinco anos seguintes. É uma escolha anual, feita na declaração.
+Em vez dos 28% fixos, podes optar por juntar os rendimentos de investimento aos restantes e pagar as tuas taxas marginais de IRS sobre tudo — vale a pena sobretudo em rendimentos mais baixos, onde a taxa marginal fica abaixo dos 28%. As perdas já descontam nos ganhos do mesmo ano sem englobamento; o que ele acrescenta é poderes usar um saldo negativo nos cinco anos seguintes. É uma escolha anual, feita na declaração. As contas, com três exemplos, estão em [learn:englobamento-in-portugal|quando compensa o englobamento].
 
 ## Quando é que o englobamento deixa de ser escolha?
 Desde 2023, as mais-valias de ativos detidos menos de 365 dias são obrigatoriamente englobadas quando o rendimento coletável, já com esse ganho, chega ao último escalão do IRS (86 634 € para rendimentos de 2026). A parte acima desse valor paga 48%. A lição silenciosa dentro da regra: o próprio sistema fiscal recompensa a paciência em vez do vaivém rápido.
