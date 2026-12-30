@@ -254,6 +254,11 @@ add_filter(
 resolves( '/xx/About', '/about/', 'hti_dead_language_prefixes substitui a lista' );
 resolves( '/es/About', null, 'es sai da lista e deixa de ser dobrado' );
 
+// Notícia retirada: a morada indexada vai para o arquivo português, e só ela.
+resolves( '/pt/financial-news/workolic-classifica-acoes-e-materias-primas-em-analise-para-a-xtb-portugal/', '/pt/financial-news/', 'a notícia retirada vai para o arquivo PT' );
+resolves( '/pt/financial-news/', null, 'o arquivo PT não se redireciona a si próprio' );
+resolves( '/pt/financial-news/outra-noticia/', null, 'as outras notícias ficam onde estão' );
+
 echo "\n=== {$passes} passed, {$failures} failed ===\n";
 
 exit( $failures > 0 ? 1 : 0 );
