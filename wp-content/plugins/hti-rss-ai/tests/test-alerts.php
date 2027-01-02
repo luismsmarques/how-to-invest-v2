@@ -54,4 +54,10 @@ rssai_ok( strlen( Alerts::format( 'T', str_repeat( 'a', 10000 ) ) ) <= 3900, 'a 
 $kept = Alerts::prune( array( 'health' => $now - 3600, 'pending_20261201' => $now - 20 * 86400 ), $now );
 rssai_ok( array( 'health' => $now - 3600 ) === $kept, 'old per-day throttle keys are dropped' );
 
+/* ------------------------------------------------------- grouping_stalled() */
+
+rssai_ok( Alerts::grouping_stalled( 120, 0 ), 'plenty of news and not one story: say so' );
+rssai_ok( ! Alerts::grouping_stalled( 120, 2 ), 'some stories: fine' );
+rssai_ok( ! Alerts::grouping_stalled( 8, 0 ), 'a quiet day is not an alarm' );
+
 rssai_done( 'alerts' );

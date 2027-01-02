@@ -25,4 +25,10 @@ rssai_ok( '*' === Items::select_list( array( 'id; DROP TABLE x--' ) ), 'an injec
 $lean = Items::select_list( array( 'id', 'title', 'description', 'published_at', 'embedding' ) );
 rssai_ok( str_contains( $lean, '`embedding`' ) && ! str_contains( $lean, 'transcript' ), 'the grouping select carries embeddings but never transcripts' );
 
+// The day's tally once asked for a column the table does not have, and only the
+// staging database noticed: every column it names must be in the schema.
+$isrc = (string) file_get_contents( dirname( __DIR__ ) . '/includes/class-items.php' );
+$tally = substr( $isrc, (int) strpos( $isrc, 'function grouped_last_day' ), 700 );
+rssai_ok( str_contains( $tally, 'fetched_at >=' ) && ! str_contains( $tally, 'created_at' ), 'the day tally filters on fetched_at, the column items have' );
+
 rssai_done( 'items' );
