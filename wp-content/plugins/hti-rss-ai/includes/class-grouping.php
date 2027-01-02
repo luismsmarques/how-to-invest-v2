@@ -32,14 +32,21 @@ class Grouping {
 	private const VECTOR_CHUNK = 25;
 
 	/**
-	 * Leading dimensions of an embedding that are compared. Gemini's vectors are
-	 * trained so that a prefix is a smaller embedding of the same text, and 1536
-	 * is a size it offers itself. Comparing all 3072, unpacked each time, cost
-	 * 0.43 ms a pair on the live host: one language alone spent the whole run and
-	 * the other never got a turn. (768 is faster still, but on live news it missed
-	 * three of fifteen pairs the full vectors join.)
+	 * Leading dimensions looked at first. Gemini's vectors are trained so that a
+	 * prefix is a smaller embedding of the same text, so it tells clearly
+	 * different stories apart at a quarter of the work. Comparing all 3072 for
+	 * every pair, unpacked each time, cost 0.43 ms on the live host: one language
+	 * alone spent the whole run and the other never got a turn.
 	 */
-	private const VECTOR_DIMS = 1536;
+	private const SCREEN_DIMS = 768;
+
+	/**
+	 * How far below the threshold the prefix must fall before a pair is dropped
+	 * without the full comparison. On 33,670 live pairs the two never differed
+	 * by more than 0.064, so this margin loses nothing; deciding on the prefix
+	 * alone missed three of fifteen.
+	 */
+	private const SCREEN_MARGIN = 0.12;
 
 	/**
 	 * Wall-clock budget (seconds) for one interactive "Group now" click.
@@ -337,13 +344,13 @@ class Grouping {
 	}
 
 	/**
-	 * A stored embedding (JSON array of floats) as the unit-length vector the
-	 * run compares: its first VECTOR_DIMS numbers, rescaled, so that comparing
-	 * two is a plain dot product. Some 24 KB each, which is what lets a run
-	 * hold hundreds. Null when absent/invalid. Pure; testable.
+	 * A stored embedding (JSON array of floats) ready to compare: the vector at
+	 * unit length, so that comparing two is a plain dot product, plus the length
+	 * of its leading part for the quick look. Null when absent/invalid. Pure;
+	 * testable.
 	 *
 	 * @param string $json Stored embedding.
-	 * @return array<int,float>|null
+	 * @return array{v:array<int,float>,p:float}|null
 	 */
 	public static function unit_vector( string $json ): ?array {
 		if ( '' === $json ) {
@@ -353,10 +360,14 @@ class Grouping {
 		if ( ! is_array( $vec ) || ! $vec ) {
 			return null;
 		}
-		$vec = array_map( 'floatval', array_slice( array_values( $vec ), 0, self::VECTOR_DIMS ) );
-		$sum = 0.0;
-		foreach ( $vec as $x ) {
+		$vec  = array_map( 'floatval', array_values( $vec ) );
+		$sum  = 0.0;
+		$lead = 0.0;
+		foreach ( $vec as $i => $x ) {
 			$sum += $x * $x;
+			if ( $i < self::SCREEN_DIMS ) {
+				$lead = $sum;
+			}
 		}
 		if ( $sum <= 0.0 ) {
 			return null;
@@ -365,7 +376,41 @@ class Grouping {
 		foreach ( $vec as $i => $x ) {
 			$vec[ $i ] = $x / $norm;
 		}
-		return $vec;
+		return array(
+			'v' => $vec,
+			'p' => sqrt( $lead ) / $norm,
+		);
+	}
+
+	/**
+	 * Cosine of two prepared vectors, or 0 for a pair whose leading part already
+	 * shows it is nowhere near the threshold. Pure; testable.
+	 *
+	 * @param array{v:array<int,float>,p:float} $a         First (see unit_vector()).
+	 * @param array{v:array<int,float>,p:float} $b         Second.
+	 * @param float                             $threshold Cosine that would join them.
+	 */
+	public static function screened_cosine( array $a, array $b, float $threshold ): float {
+		$va = $a['v'];
+		$vb = $b['v'];
+		$n  = count( $va );
+		if ( count( $vb ) !== $n ) {
+			return self::cosine( $va, $vb );
+		}
+		$dot = 0.0;
+		$i   = 0;
+		if ( $n > self::SCREEN_DIMS ) {
+			for ( ; $i < self::SCREEN_DIMS; $i++ ) {
+				$dot += $va[ $i ] * $vb[ $i ];
+			}
+			if ( $dot < ( $threshold - self::SCREEN_MARGIN ) * $a['p'] * $b['p'] ) {
+				return 0.0;
+			}
+		}
+		for ( ; $i < $n; $i++ ) {
+			$dot += $va[ $i ] * $vb[ $i ];
+		}
+		return $dot;
 	}
 
 	/**
@@ -473,7 +518,7 @@ class Grouping {
 	 * @param float                                                                                   $emb_threshold Cosine join threshold.
 	 * @param int|null                                                                                $cand_ts      Candidate publish timestamp (for the recency gate), or null to disable it.
 	 * @param float                                                                                   $span_secs    Max allowed distance in seconds between the candidate and a group's newest item (0 = no gate).
-	 * @param bool                                                                                    $unit         Every vector is already unit length (see unit_vector()).
+	 * @param bool                                                                                    $unit         Every vector comes from unit_vector().
 	 * @return array{index:int,sim:float,qualifies:bool}
 	 */
 	public static function best_group_hybrid( array $set, ?array $vec, array $groups, array $idf, float $threshold, float $emb_threshold, ?int $cand_ts = null, float $span_secs = 0, bool $unit = false ): array {
@@ -494,7 +539,7 @@ class Grouping {
 				$lex     = self::weighted_sim( $set, $member, $idf );
 				$other   = null === $vec ? null : ( $mvecs[ $mi ] ?? null );
 				$has_cos = null !== $other;
-				$cos     = $has_cos ? ( $unit ? self::dot( $vec, $other ) : self::cosine( $vec, $other ) ) : 0.0;
+				$cos     = $has_cos ? ( $unit ? self::screened_cosine( $vec, $other, $emb_threshold ) : self::cosine( $vec, $other ) ) : 0.0;
 				$rank    = max( $lex, $has_cos ? $cos : 0.0 );
 				if ( $rank > $group_rank ) {
 					$group_rank = $rank;
@@ -514,23 +559,6 @@ class Grouping {
 			'sim'       => $best_rank < 0 ? 0.0 : $best_rank,
 			'qualifies' => $qualifies,
 		);
-	}
-
-	/**
-	 * Cosine similarity of two unit-length vectors: their dot product. Pure.
-	 *
-	 * @param array<int,float> $a First vector.
-	 * @param array<int,float> $b Second vector.
-	 */
-	private static function dot( array $a, array $b ): float {
-		if ( count( $a ) !== count( $b ) ) {
-			return self::cosine( $a, $b );
-		}
-		$dot = 0.0;
-		foreach ( $a as $i => $x ) {
-			$dot += $x * $b[ $i ];
-		}
-		return $dot;
 	}
 
 	/**

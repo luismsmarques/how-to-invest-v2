@@ -213,9 +213,18 @@ rssai_ok( str_contains( $gsrc, 'Items::embeddings( $ids )' ) && str_contains( $g
 
 // 27 Dec 2026: 500 JSON vectors in one result set still exhausted 256 MB.
 $unit = (array) Grouping::unit_vector( '[3,0,-4]' );
-rssai_ok( abs( $unit[0] - 0.6 ) < 1e-9 && abs( $unit[2] + 0.8 ) < 1e-9, 'a stored vector keeps its direction, at unit length' );
+rssai_ok( abs( $unit['v'][0] - 0.6 ) < 1e-9 && abs( $unit['v'][2] + 0.8 ) < 1e-9 && abs( $unit['p'] - 1.0 ) < 1e-9, 'a stored vector keeps its direction, at unit length' );
 rssai_ok( null === Grouping::unit_vector( '' ) && null === Grouping::unit_vector( 'junk' ) && null === Grouping::unit_vector( '[0,0]' ), 'a missing or broken vector is null, not an error' );
-rssai_ok( 1536 === count( (array) Grouping::unit_vector( (string) json_encode( array_fill( 0, 3072, 0.5 ) ) ) ), 'only the leading 1536 dimensions are kept and compared' );
+mt_srand( 7 );
+$rnd   = static fn() => array_map( static fn() => mt_rand( -1000, 1000 ) / 1000, range( 1, 3072 ) );
+$va    = $rnd();
+$vb    = array_map( static fn( $x ) => $x + mt_rand( -300, 300 ) / 1000, $va );
+$ua    = Grouping::unit_vector( (string) json_encode( $va ) );
+$ub    = Grouping::unit_vector( (string) json_encode( $vb ) );
+$uc    = Grouping::unit_vector( (string) json_encode( $rnd() ) );
+$exact = Grouping::cosine( $va, $vb );
+rssai_ok( $exact > 0.82 && abs( Grouping::screened_cosine( $ua, $ub, 0.82 ) - $exact ) < 1e-9, 'a close pair gets the full, exact cosine' );
+rssai_ok( 0.0 === Grouping::screened_cosine( $ua, $uc, 0.82 ), 'an unrelated pair is dropped after the quick look' );
 $g_unit                 = $g_sem;
 $g_unit[0]['vecs'][0]   = Grouping::unit_vector( '[1,0,0]' );
 $hp                     = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::unit_vector( '[1,0,0]' ), $g_unit, $idf_empty, 0.4, 0.82, null, 0, true );
