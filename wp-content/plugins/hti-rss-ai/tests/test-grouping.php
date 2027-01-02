@@ -215,7 +215,7 @@ rssai_ok( str_contains( $gsrc, 'Items::embeddings( $ids )' ) && str_contains( $g
 $unit = (array) Grouping::unit_vector( '[3,0,-4]' );
 rssai_ok( abs( $unit[0] - 0.6 ) < 1e-9 && abs( $unit[2] + 0.8 ) < 1e-9, 'a stored vector keeps its direction, at unit length' );
 rssai_ok( null === Grouping::unit_vector( '' ) && null === Grouping::unit_vector( 'junk' ) && null === Grouping::unit_vector( '[0,0]' ), 'a missing or broken vector is null, not an error' );
-rssai_ok( 768 === count( (array) Grouping::unit_vector( (string) json_encode( array_fill( 0, 3072, 0.5 ) ) ) ), 'only the leading 768 dimensions are kept and compared' );
+rssai_ok( 1536 === count( (array) Grouping::unit_vector( (string) json_encode( array_fill( 0, 3072, 0.5 ) ) ) ), 'only the leading 1536 dimensions are kept and compared' );
 $g_unit                 = $g_sem;
 $g_unit[0]['vecs'][0]   = Grouping::unit_vector( '[1,0,0]' );
 $hp                     = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::unit_vector( '[1,0,0]' ), $g_unit, $idf_empty, 0.4, 0.82, null, 0, true );

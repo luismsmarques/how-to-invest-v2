@@ -33,12 +33,13 @@ class Grouping {
 
 	/**
 	 * Leading dimensions of an embedding that are compared. Gemini's vectors are
-	 * trained so that a prefix is a smaller embedding of the same text, and 768
-	 * is a size it offers itself. Comparing all 3072 cost 0.43 ms a pair on the
-	 * live host: one language alone spent the whole run and the other never got
-	 * a turn.
+	 * trained so that a prefix is a smaller embedding of the same text, and 1536
+	 * is a size it offers itself. Comparing all 3072, unpacked each time, cost
+	 * 0.43 ms a pair on the live host: one language alone spent the whole run and
+	 * the other never got a turn. (768 is faster still, but on live news it missed
+	 * three of fifteen pairs the full vectors join.)
 	 */
-	private const VECTOR_DIMS = 768;
+	private const VECTOR_DIMS = 1536;
 
 	/**
 	 * Wall-clock budget (seconds) for one interactive "Group now" click.
@@ -338,7 +339,7 @@ class Grouping {
 	/**
 	 * A stored embedding (JSON array of floats) as the unit-length vector the
 	 * run compares: its first VECTOR_DIMS numbers, rescaled, so that comparing
-	 * two is a plain dot product. Twelve kilobytes each, which is what lets a run
+	 * two is a plain dot product. Some 24 KB each, which is what lets a run
 	 * hold hundreds. Null when absent/invalid. Pure; testable.
 	 *
 	 * @param string $json Stored embedding.
