@@ -32,6 +32,15 @@ class Grouping {
 	private const VECTOR_CHUNK = 25;
 
 	/**
+	 * Leading dimensions of an embedding that are compared. Gemini's vectors are
+	 * trained so that a prefix is a smaller embedding of the same text, and 768
+	 * is a size it offers itself. Comparing all 3072 cost 0.43 ms a pair on the
+	 * live host: one language alone spent the whole run and the other never got
+	 * a turn.
+	 */
+	private const VECTOR_DIMS = 768;
+
+	/**
 	 * Wall-clock budget (seconds) for one interactive "Group now" click.
 	 * A run over a big backlog — embeddings backfill included — can outlive a
 	 * shared host's execution limit, and PHP then dies with the generic
@@ -104,11 +113,19 @@ class Grouping {
 			'partial' => false,
 		);
 
-		foreach ( Settings::languages() as $lang ) {
-			if ( self::out_of_time( $deadline ) ) {
+		$run_deadline = $deadline;
+		$langs        = array_values( Settings::languages() );
+		foreach ( $langs as $position => $lang ) {
+			if ( self::out_of_time( $run_deadline ) ) {
 				$report['partial'] = true;
 				break;
 			}
+
+			// Each language gets its share of what is left, so a backlog in the
+			// first can never again starve the ones after it. Time a language
+			// does not use passes on to the next.
+			$deadline = self::share( $run_deadline, microtime( true ), count( $langs ) - $position );
+			$stopped  = false;
 
 			// Make sure new items in this language have embeddings before we
 			// group. The backfill shares this run's deadline: each batch is a
@@ -148,7 +165,7 @@ class Grouping {
 			if ( $use_emb ) {
 				foreach ( array_chunk( array_keys( $vecs ), self::VECTOR_CHUNK ) as $ids ) {
 					foreach ( Items::embeddings( $ids ) as $id => $json ) {
-						$vecs[ $id ] = self::pack_vector( $json );
+						$vecs[ $id ] = self::unit_vector( $json );
 					}
 				}
 			}
@@ -171,11 +188,14 @@ class Grouping {
 			// (lexically OR semantically).
 			$joins     = array();
 			$unmatched = array();
+			$join_by   = self::share( $deadline, microtime( true ), 2 );
 			foreach ( $items as $item ) {
-				if ( self::out_of_time( $deadline ) ) {
-					// Stop cleanly: joins made so far are persisted below, the
-					// rest of the batch stays "new" for the next run.
-					$report['partial'] = true;
+				if ( self::out_of_time( $join_by ) ) {
+					// Stop cleanly at half time: joins made so far are persisted
+					// below, and the items already compared still go on to stage
+					// 2. Ending the run here instead meant that a batch too big
+					// for stage 1 never formed a single new group.
+					$stopped = true;
 					break;
 				}
 				$id  = (int) $item->id;
@@ -184,7 +204,7 @@ class Grouping {
 					continue;
 				}
 				$match = $existing
-					? self::best_group_hybrid( $set, $vecs[ $id ], $existing, $idf, $threshold, $emb_thr, $times[ $id ], $span_secs )
+					? self::best_group_hybrid( $set, $vecs[ $id ], $existing, $idf, $threshold, $emb_thr, $times[ $id ], $span_secs, true )
 					: array(
 						'index'     => -1,
 						'sim'       => 0.0,
@@ -214,7 +234,10 @@ class Grouping {
 			}
 
 			// Stage 2 — single-link clustering over the still-unmatched items.
-			if ( $report['partial'] || count( $unmatched ) < 2 ) {
+			if ( $stopped ) {
+				$report['partial'] = true;
+			}
+			if ( count( $unmatched ) < 2 ) {
 				continue;
 			}
 			$clusters = array();
@@ -234,7 +257,7 @@ class Grouping {
 				$vec   = $vecs[ $id ];
 				$cts   = $times[ $id ];
 				$match = $clusters
-					? self::best_group_hybrid( $set, $vec, $clusters, $idf, $threshold, $emb_thr, $cts, $span_secs )
+					? self::best_group_hybrid( $set, $vec, $clusters, $idf, $threshold, $emb_thr, $cts, $span_secs, true )
 					: array(
 						'index'     => -1,
 						'sim'       => 0.0,
@@ -298,15 +321,30 @@ class Grouping {
 	}
 
 	/**
-	 * A stored embedding (JSON array of floats) as a packed binary string, or
-	 * null when absent/invalid. Four bytes per number instead of the sixteen a
-	 * PHP array takes: 12 KB rather than 49 KB for a 3072-dimension vector, and
-	 * a run holds hundreds of them. Stored at unit length, so that comparing two
-	 * is a plain dot product. Pure; testable.
+	 * One equal share of the time left, as a deadline. Null stays null (no
+	 * limit). Pure; testable.
+	 *
+	 * @param float|null $deadline microtime(true) the whole run stops at.
+	 * @param float      $now      Current microtime(true).
+	 * @param int        $parts    Parts still to run, this one included.
+	 */
+	public static function share( ?float $deadline, float $now, int $parts ): ?float {
+		if ( null === $deadline ) {
+			return null;
+		}
+		return $now + max( 0.0, $deadline - $now ) / max( 1, $parts );
+	}
+
+	/**
+	 * A stored embedding (JSON array of floats) as the unit-length vector the
+	 * run compares: its first VECTOR_DIMS numbers, rescaled, so that comparing
+	 * two is a plain dot product. Twelve kilobytes each, which is what lets a run
+	 * hold hundreds. Null when absent/invalid. Pure; testable.
 	 *
 	 * @param string $json Stored embedding.
+	 * @return array<int,float>|null
 	 */
-	public static function pack_vector( string $json ): ?string {
+	public static function unit_vector( string $json ): ?array {
 		if ( '' === $json ) {
 			return null;
 		}
@@ -314,7 +352,7 @@ class Grouping {
 		if ( ! is_array( $vec ) || ! $vec ) {
 			return null;
 		}
-		$vec = array_map( 'floatval', array_values( $vec ) );
+		$vec = array_map( 'floatval', array_slice( array_values( $vec ), 0, self::VECTOR_DIMS ) );
 		$sum = 0.0;
 		foreach ( $vec as $x ) {
 			$sum += $x * $x;
@@ -326,25 +364,7 @@ class Grouping {
 		foreach ( $vec as $i => $x ) {
 			$vec[ $i ] = $x / $norm;
 		}
-		return pack( 'g*', ...$vec );
-	}
-
-	/**
-	 * A vector ready for arithmetic: unpacks a packed one, passes an array
-	 * through, null for anything else. Pure; testable.
-	 *
-	 * @param mixed $vec Packed vector, array or null.
-	 * @return array<int,float>|null
-	 */
-	public static function unpack_vector( $vec ): ?array {
-		if ( is_array( $vec ) ) {
-			return $vec;
-		}
-		if ( ! is_string( $vec ) || '' === $vec || 0 !== strlen( $vec ) % 4 ) {
-			return null;
-		}
-		$out = unpack( 'g*', $vec );
-		return is_array( $out ) ? array_values( $out ) : null;
+		return $vec;
 	}
 
 	/**
@@ -386,7 +406,7 @@ class Grouping {
 				$set = self::tokenize( $member->title . ' ' . $member->description );
 				if ( $set ) {
 					$members[] = $set;
-					$vecs[]    = $with_vecs ? self::pack_vector( (string) ( $member->embedding ?? '' ) ) : null;
+					$vecs[]    = $with_vecs ? self::unit_vector( (string) ( $member->embedding ?? '' ) ) : null;
 					unset( $member->embedding );
 					$mts       = self::ts( (string) ( $member->published_at ?? '' ) );
 					if ( null !== $mts && ( null === $newest || $mts > $newest ) ) {
@@ -445,21 +465,20 @@ class Grouping {
 	 * no vectors are supplied. Pure; testable.
 	 *
 	 * @param array<string,bool>                                                                     $set          Candidate token set.
-	 * @param array<int,float>|string|null                                                           $vec          Candidate embedding (array or packed), or null.
+	 * @param array<int,float>|null                                                                  $vec          Candidate embedding, or null.
 	 * @param array<int,array{gid?:int,members:array<int,array<string,bool>>,vecs?:array<int,mixed>}> $groups       Groups with member tokens/vecs.
 	 * @param array<string,float>                                                                     $idf          Token weights.
 	 * @param float                                                                                   $threshold    Lexical join threshold.
 	 * @param float                                                                                   $emb_threshold Cosine join threshold.
 	 * @param int|null                                                                                $cand_ts      Candidate publish timestamp (for the recency gate), or null to disable it.
 	 * @param float                                                                                   $span_secs    Max allowed distance in seconds between the candidate and a group's newest item (0 = no gate).
+	 * @param bool                                                                                    $unit         Every vector is already unit length (see unit_vector()).
 	 * @return array{index:int,sim:float,qualifies:bool}
 	 */
-	public static function best_group_hybrid( array $set, $vec, array $groups, array $idf, float $threshold, float $emb_threshold, ?int $cand_ts = null, float $span_secs = 0 ): array {
+	public static function best_group_hybrid( array $set, ?array $vec, array $groups, array $idf, float $threshold, float $emb_threshold, ?int $cand_ts = null, float $span_secs = 0, bool $unit = false ): array {
 		$best      = -1;
 		$best_rank = -1.0;
 		$qualifies = false;
-		$unit      = is_string( $vec ); // Packed vectors have unit length.
-		$vec       = self::unpack_vector( $vec );
 		foreach ( $groups as $index => $group ) {
 			// Recency gate: never join a group whose newest item is more than the
 			// allowed span away in time — keeps old news out of a recent story.
@@ -472,9 +491,9 @@ class Grouping {
 			$mvecs      = $group['vecs'] ?? array();
 			foreach ( $group['members'] as $mi => $member ) {
 				$lex     = self::weighted_sim( $set, $member, $idf );
-				$other   = null === $vec ? null : self::unpack_vector( $mvecs[ $mi ] ?? null );
+				$other   = null === $vec ? null : ( $mvecs[ $mi ] ?? null );
 				$has_cos = null !== $other;
-				$cos     = $has_cos ? ( $unit && is_string( $mvecs[ $mi ] ) ? self::dot( $vec, $other ) : self::cosine( $vec, $other ) ) : 0.0;
+				$cos     = $has_cos ? ( $unit ? self::dot( $vec, $other ) : self::cosine( $vec, $other ) ) : 0.0;
 				$rank    = max( $lex, $has_cos ? $cos : 0.0 );
 				if ( $rank > $group_rank ) {
 					$group_rank = $rank;
