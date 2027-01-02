@@ -115,19 +115,19 @@ class Items {
 
 	/**
 	 * Per language: items that arrived in the last day, and how many of them
-	 * belong to a group. Uses the database clock, which is what stamped them.
+	 * belong to a group. Uses the database clock.
 	 *
 	 * @return array<string,array{items:int,grouped:int}>
 	 */
 	public static function grouped_last_day(): array {
 		global $wpdb;
 		$table = self::table();
-		$rows  = (array) $wpdb->get_results( "SELECT lang, COUNT(*) AS items, SUM( group_id > 0 ) AS grouped FROM `$table` WHERE created_at >= NOW() - INTERVAL 1 DAY GROUP BY lang" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows  = (array) $wpdb->get_results( "SELECT lang, COUNT(*) AS items, SUM( group_id > 0 ) AS in_group FROM `$table` WHERE fetched_at >= NOW() - INTERVAL 1 DAY GROUP BY lang" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$out   = array();
 		foreach ( $rows as $row ) {
 			$out[ (string) $row->lang ] = array(
 				'items'   => (int) $row->items,
-				'grouped' => (int) $row->grouped,
+				'grouped' => (int) $row->in_group,
 			);
 		}
 		return $out;
