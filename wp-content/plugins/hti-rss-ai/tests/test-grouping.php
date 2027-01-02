@@ -184,7 +184,7 @@ foreach ( array( 10, 15, 20, 30, 60, 120 ) as $limit ) {
 // single check at the top would not stop a long batch).
 $gsrc = (string) file_get_contents( dirname( __DIR__ ) . '/includes/class-grouping.php' );
 rssai_ok( str_contains( $gsrc, 'function run( ?float $deadline' ), 'run() accepts a wall-clock deadline' );
-rssai_ok( substr_count( $gsrc, 'out_of_time( $deadline )' ) >= 3, 'the deadline is checked inside the item loops, not just once' );
+rssai_ok( str_contains( $gsrc, 'self::out_of_time( $run_deadline )' ) && str_contains( $gsrc, 'self::out_of_time( $join_by )' ) && str_contains( $gsrc, 'self::out_of_time( $deadline )' ), 'the deadline is checked per language and inside both item loops' );
 rssai_ok( str_contains( $gsrc, 'Embeddings::backfill( $lang, (int) Settings::get( \'embed_max_per_run\', 200 ), $deadline )' ), 'the embeddings backfill shares the run\'s deadline' );
 
 // The admin click and the cron tick must both run under a budget, and a
@@ -212,16 +212,22 @@ rssai_ok( str_contains( $gsrc, 'unset( $member->embedding )' ), 'a member\'s raw
 rssai_ok( str_contains( $gsrc, 'Items::embeddings( $ids )' ) && str_contains( $gsrc, 'self::VECTOR_CHUNK' ), 'the batch\'s vectors are read a few at a time, never in one result set' );
 
 // 27 Dec 2026: 500 JSON vectors in one result set still exhausted 256 MB.
-$packed = Grouping::pack_vector( '[3,0,-4]' );
-$back   = (array) Grouping::unpack_vector( $packed );
-rssai_ok( 12 === strlen( (string) $packed ) && abs( $back[0] - 0.6 ) < 1e-6 && abs( $back[2] + 0.8 ) < 1e-6, 'a packed vector takes four bytes a number and keeps its direction, at unit length' );
-rssai_ok( null === Grouping::pack_vector( '' ) && null === Grouping::pack_vector( 'junk' ) && null === Grouping::unpack_vector( 'abc' ) && null === Grouping::unpack_vector( null ), 'a missing or broken vector is null, not an error' );
-$g_packed                   = $g_sem;
-$g_packed[0]['vecs'][0]     = Grouping::pack_vector( '[1,0,0]' );
-$hp                         = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::pack_vector( '[1,0,0]' ), $g_packed, $idf_empty, 0.4, 0.82 );
-rssai_ok( $hp['qualifies'] && 0 === $hp['index'], 'packed vectors match like arrays' );
-$near = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::pack_vector( '[3,4,0]' ), $g_packed, $idf_empty, 0.4, 0.82 );
-rssai_ok( ! $near['qualifies'], 'packed: a cosine of 0.6 stays below the threshold whatever the lengths' );
+$unit = (array) Grouping::unit_vector( '[3,0,-4]' );
+rssai_ok( abs( $unit[0] - 0.6 ) < 1e-9 && abs( $unit[2] + 0.8 ) < 1e-9, 'a stored vector keeps its direction, at unit length' );
+rssai_ok( null === Grouping::unit_vector( '' ) && null === Grouping::unit_vector( 'junk' ) && null === Grouping::unit_vector( '[0,0]' ), 'a missing or broken vector is null, not an error' );
+rssai_ok( 768 === count( (array) Grouping::unit_vector( (string) json_encode( array_fill( 0, 3072, 0.5 ) ) ) ), 'only the leading 768 dimensions are kept and compared' );
+$g_unit                 = $g_sem;
+$g_unit[0]['vecs'][0]   = Grouping::unit_vector( '[1,0,0]' );
+$hp                     = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::unit_vector( '[1,0,0]' ), $g_unit, $idf_empty, 0.4, 0.82, null, 0, true );
+rssai_ok( $hp['qualifies'] && 0 === $hp['index'], 'unit vectors match by dot product' );
+$near = Grouping::best_group_hybrid( array( 'unrelated' => true ), Grouping::unit_vector( '[3,4,0]' ), $g_unit, $idf_empty, 0.4, 0.82, null, 0, true );
+rssai_ok( ! $near['qualifies'], 'a cosine of 0.6 stays below the threshold whatever the lengths' );
+
+// 2 Jan 2027: English spent every run and Portuguese never had a turn.
+rssai_ok( null === Grouping::share( null, 100.0, 2 ), 'no deadline, no share' );
+rssai_ok( 112.5 === Grouping::share( 125.0, 100.0, 2 ), 'the first of two languages gets half' );
+rssai_ok( 125.0 === Grouping::share( 125.0, 103.0, 1 ), 'the last one gets everything left' );
+rssai_ok( 130.0 === Grouping::share( 125.0, 130.0, 2 ), 'a run already out of time has nothing to share' );
 
 rssai_ok( str_contains( $psrc, 'wp_raise_memory_limit' ), '"Group now" raises the memory limit like an admin screen' );
 rssai_ok( str_contains( $psrc, "Logger::watch_fatals( 'Group now' )" ), '"Group now" arms the fatal watch' );

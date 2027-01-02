@@ -48,6 +48,11 @@ class Alerts {
 	public const THROTTLE = 6 * 3600;
 
 	/**
+	 * Fewer new items than this in a day may honestly share no story.
+	 */
+	public const STALL_MIN_ITEMS = 30;
+
+	/**
 	 * Bot token: the HTI_RSSAI_TELEGRAM_TOKEN constant wins, so it can live in
 	 * wp-config.php and stay out of the database.
 	 */
@@ -160,6 +165,17 @@ class Alerts {
 			);
 		}
 
+		foreach ( Items::grouped_last_day() as $lang => $row ) {
+			if ( self::grouping_stalled( $row['items'], $row['grouped'] ) ) {
+				self::notify(
+					'grouping_' . $lang,
+					'News: no stories are being formed in ' . strtoupper( $lang ),
+					$row['items'] . " items arrived in the last 24 hours and none was grouped, so there is nothing to write from.\n" . admin_url( 'admin.php?page=' . Logs_Page::PAGE ),
+					DAY_IN_SECONDS
+				);
+			}
+		}
+
 		if ( Health::has_failures() ) {
 			$parts = array();
 			foreach ( Health::all() as $subsystem => $entry ) {
@@ -213,6 +229,19 @@ class Alerts {
 			return false;
 		}
 		return ( $now - $last_fetch ) > $max_age;
+	}
+
+	/**
+	 * Whether a language is collecting news that never becomes a story. Pure.
+	 *
+	 * Silent otherwise: the autopilot finds no group, calls it a quiet day and
+	 * moves on, and the only symptom is a site that stops publishing.
+	 *
+	 * @param int $items   Items that arrived in the last day.
+	 * @param int $grouped How many of them belong to a group.
+	 */
+	public static function grouping_stalled( int $items, int $grouped ): bool {
+		return $items >= self::STALL_MIN_ITEMS && 0 === $grouped;
 	}
 
 	/**
